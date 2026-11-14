@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / React
+node_modules/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Models & audio artifacts
+*.gguf
+*.onnx
+*.nemo
+*.pt
+*.safetensors
+models/
+*.wav
+*.mp3
+*.flac
+recordings/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Claude Code
+.claude/
+.remember/
