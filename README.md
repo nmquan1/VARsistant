@@ -20,10 +20,12 @@ mic ─► ASR ─► LLM (token stream) ─► sentence splitter ─► TTS (pe
   stream, drops queued TTS and flushes the player.
 - **Every stage is timed**, and the UI shows a per-stage latency waterfall.
 
+![VARsistant architecture](diagram/techstack.png)
+
 Diagrams (open with [Excalidraw](https://excalidraw.com) or the VS Code Excalidraw extension):
 
-- [`docs/techstack.excalidraw`](docs/techstack.excalidraw) — components and tech stack
-- [`docs/asr-tts-dataflow.excalidraw`](docs/asr-tts-dataflow.excalidraw) — how the data changes from voice in to voice out
+- [`diagram/[M1]: Techstack.excalidraw`](<diagram/[M1]: Techstack.excalidraw>) — components and tech stack
+- [`diagram/[M1]: TTS Dataflow.excalidraw`](<diagram/[M1]: TTS Dataflow.excalidraw>) — how the data changes from voice in to voice out
 
 ## Decisions
 
@@ -69,7 +71,7 @@ backend/    FastAPI app, pipeline, ASR/LLM/TTS adapters, tests
 frontend/   push-to-talk UI and latency waterfall
 bench/      latency, RTF and WER scripts plus recorded clips
 scripts/    model download helpers
-docs/       diagrams
+diagram/    diagrams
 ```
 
 ## Contributing
