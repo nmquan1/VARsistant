@@ -5,12 +5,19 @@ description = "Offline push-to-talk voice assistant with a per-stage latency bud
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "numpy>=2.5.5",
     "torch>=2.9",
 ]
+
+# Install src/varsistant as a package so `import varsistant` works everywhere.
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "pytest>=8",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.8",
 ]
 
@@ -33,3 +40,4 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
