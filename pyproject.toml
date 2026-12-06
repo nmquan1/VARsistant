@@ -1,0 +1,35 @@
+[project]
+name = "varsistant"
+version = "0.1.0"
+description = "Offline push-to-talk voice assistant with a per-stage latency budget"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+# CUDA build of torch. The driver reports CUDA 13.2, so cu130 wheels run on it.
+# If uv cannot find torch on this index, switch both lines to cu128.
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
