@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-28T04:02:52+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "driver": "621.47",
+  "llama_server": [
+    "version: 1.2.0-dev (build 13368, commit 7b923e60a)",
+    "built with Clang 22.1.8 for Windows x86_64"
+  ],
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "server_flags": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8091",
+    "--n-gpu-layers",
+    "99",
+    "--ctx-size",
+    "4096",
+    "--parallel",
+    "1",
+    "--predict",
+    "128",
+    "--temp",
+    "0",
+    "--metrics"
+  ],
+  "prompt_cache": false,
+  "warm_up_requests_dropped": 1,
+  "gpu_before_server_start": {
+    "memory_used_mib": 597,
+    "gpu_utilization_percent": 0
+  },
+  "gpu_memory_added_mib": 549,
+  "summary": {
+    "ttft_ms": {
+      "p50": 13.690050000150222,
+      "p95": 17.767660000117758,
+      "min": 12.735700000121142,
+      "max": 18.42049999959272
+    },
+    "total_ms": {
+      "p50": 103.97599999987506,
+      "p95": 169.28902500030745,
+      "min": 46.865600000273844,
+      "max": 189.84369999998307
+    },
+    "prefill_tok_s": {
+      "p50": 3603.720459019925,
+      "p95": 3938.9852408496363,
+      "min": 3213.367609254497,
+      "max": 4006.748207507384
+    },
+    "decode_tok_s": {
+      "p50": 298.623244732923,
+      "p95": 302.38435659937585,
+      "min": 258.4647195657793,
+      "max": 304.0353786622444
+    }
+  },
+  "requests": [
+    {
+      "prompt": "What is the capital of Australia?",
+      "reply": "The capital of Australia is Canberra.",
+      "ttft_ms": 18.42049999959272,
+      "total_ms": 46.865600000273844,
+      "prompt_tokens": 35,
+      "reply_tokens": 8,
+      "prefill_tok_s": 3213.367609254497,
+      "decode_tok_s": 258.4647195657793
+    },
+    {
+      "prompt": "How long should I boil an egg?",
+      "reply": "Boil an egg for about 4-5 minutes for medium-boiled eggs, or 7-8 minutes for fully cooked eggs.",
+      "ttft_ms": 13.18840000021737,
+      "total_ms": 113.14959999981511,
+      "prompt_tokens": 36,
+      "reply_tokens": 29,
+      "prefill_tok_s": 3471.21781891814,
+      "decode_tok_s": 290.97476546430545
+    },
+    {
+      "prompt": "Why is the sky blue?",
+      "reply": "The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere, such as dust and water vapor. This scattering causes the blue light to be scattered in all directions, resulting in the characteristic blue color we see in the sky.",
+      "ttft_ms": 13.96149999982299,
+      "total_ms": 189.84369999998307,
+      "prompt_tokens": 34,
+      "reply_tokens": 52,
+      "prefill_tok_s": 3340.2102367619586,
+      "decode_tok_s": 296.15792051577046
+    },
+    {
+      "prompt": "Give me a tip for sleeping better.",
+      "reply": "Try to create a consistent sleep schedule, avoid screens before bedtime, and establish a relaxing bedtime routine.",
+      "ttft_ms": 13.703800000257615,
+      "total_ms": 84.40880000034667,
+      "prompt_tokens": 36,
+      "reply_tokens": 21,
+      "prefill_tok_s": 3813.9633435745354,
+      "decode_tok_s": 297.79630732578903
+    },
+    {
+      "prompt": "What does a graphics card do?",
+      "reply": "A graphics card is essential for rendering images, videos, and animations, allowing computers to display and display images and videos on the screen.",
+      "ttft_ms": 13.250900000457477,
+      "total_ms": 106.82050000013987,
+      "prompt_tokens": 35,
+      "reply_tokens": 28,
+      "prefill_tok_s": 3716.6825953063576,
+      "decode_tok_s": 300.15222005445605
+    },
+    {
+      "prompt": "How many minutes are there in a day?",
+      "reply": "There are 24 hours in a day.",
+      "ttft_ms": 13.735800000176823,
+      "total_ms": 50.17550000047777,
+      "prompt_tokens": 37,
+      "reply_tokens": 11,
+      "prefill_tok_s": 3913.687328115082,
+      "decode_tok_s": 304.0353786622444
+    },
+    {
+      "prompt": "Suggest a quick breakfast.",
+      "reply": "Egg omelet with toast and fruit.",
+      "ttft_ms": 12.964699999429286,
+      "total_ms": 49.67839999972057,
+      "prompt_tokens": 34,
+      "reply_tokens": 11,
+      "prefill_tok_s": 3567.306683453998,
+      "decode_tok_s": 302.0733214334754
+    },
+    {
+      "prompt": "What is the difference between weather and climate?",
+      "reply": "Weather refers to the current state of the atmosphere, while climate is a long-term average of weather over a period of time.",
+      "ttft_ms": 12.983300000087183,
+      "total_ms": 101.13149999961024,
+      "prompt_tokens": 37,
+      "reply_tokens": 26,
+      "prefill_tok_s": 3622.8336433956724,
+      "decode_tok_s": 295.85462159056
+    },
+    {
+      "prompt": "How do I remove a coffee stain from a shirt?",
+      "reply": "To remove a coffee stain from a shirt, use a mixture of baking soda and water. Apply the mixture to the stain, let it sit for 10-15 minutes, then wash the shirt in hot water.",
+      "ttft_ms": 14.457399999628251,
+      "total_ms": 168.20720000032452,
+      "prompt_tokens": 39,
+      "reply_tokens": 46,
+      "prefill_tok_s": 3935.4187689202818,
+      "decode_tok_s": 299.60985586160626
+    },
+    {
+      "prompt": "Who wrote Romeo and Juliet?",
+      "reply": "Romeo and Juliet was written by William Shakespeare.",
+      "ttft_ms": 13.953099999525875,
+      "total_ms": 54.51679999987391,
+      "prompt_tokens": 34,
+      "reply_tokens": 12,
+      "prefill_tok_s": 3497.9423868312733,
+      "decode_tok_s": 297.9663794601842
+    },
+    {
+      "prompt": "What is a good way to start learning Python?",
+      "reply": "Start with Python basics, then move on to more advanced topics like data structures, functions, and loops.",
+      "ttft_ms": 12.735700000121142,
+      "total_ms": 85.93639999980951,
+      "prompt_tokens": 38,
+      "reply_tokens": 22,
+      "prefill_tok_s": 3741.630563213864,
+      "decode_tok_s": 301.8743653777546
+    },
+    {
+      "prompt": "Why do cats purr?",
+      "reply": "Cats purr to communicate with each other, express affection, and relieve stress.",
+      "ttft_ms": 13.264900000649504,
+      "total_ms": 74.43060000059631,
+      "prompt_tokens": 34,
+      "reply_tokens": 18,
+      "prefill_tok_s": 3584.6072746441773,
+      "decode_tok_s": 296.15979466254294
+    },
+    {
+      "prompt": "Explain what an operating system is.",
+      "reply": "An operating system is a software program that manages computer hardware and software resources, providing a user interface, and managing system tasks such as file management, device management, and system calls.",
+      "ttft_ms": 13.67630000004283,
+      "total_ms": 137.49040000038804,
+      "prompt_tokens": 36,
+      "reply_tokens": 37,
+      "prefill_tok_s": 3637.0984037179164,
+      "decode_tok_s": 299.28011000566175
+    },
+    {
+      "prompt": "How far away is the Moon?",
+      "reply": "The Moon is approximately 384,400 kilometers (238,855 miles) away from the Earth.",
+      "ttft_ms": 13.197199999922304,
+      "total_ms": 109.82179999973596,
+      "prompt_tokens": 35,
+      "reply_tokens": 29,
+      "prefill_tok_s": 3696.662441909589,
+      "decode_tok_s": 300.9859885832903
+    },
+    {
+      "prompt": "What should I pack for a rainy weekend trip?",
+      "reply": "For a rainy weekend trip, consider packing waterproof bags, a waterproof umbrella, raincoat, rain boots, a waterproof hat, a waterproof phone case, and a waterproof camera or camera bag.",
+      "ttft_ms": 14.067299999624083,
+      "total_ms": 144.5964999993521,
+      "prompt_tokens": 38,
+      "reply_tokens": 39,
+      "prefill_tok_s": 4006.748207507384,
+      "decode_tok_s": 299.42418426103654
+    },
+    {
+      "prompt": "How does a microwave heat food?",
+      "reply": "A microwave heats food by converting electrical energy into heat energy, which is then transferred to the food through convection and conduction.",
+      "ttft_ms": 17.73330000014539,
+      "total_ms": 108.50459999983286,
+      "prompt_tokens": 35,
+      "reply_tokens": 27,
+      "prefill_tok_s": 3275.620028076743,
+      "decode_tok_s": 297.38958035025837
+    },
+    {
+      "prompt": "Give me one idea for a birthday present.",
+      "reply": "A personalized photo album filled with memories and photos of your special person.",
+      "ttft_ms": 13.527099999919301,
+      "total_ms": 63.42800000038551,
+      "prompt_tokens": 37,
+      "reply_tokens": 15,
+      "prefill_tok_s": 3860.6010016694454,
+      "decode_tok_s": 302.2974607013301
+    },
+    {
+      "prompt": "What is machine learning?",
+      "reply": "Machine learning is a subset of artificial intelligence that involves the design and development of algorithms that enable a system to learn from and make predictions or decisions based on data.",
+      "ttft_ms": 13.32670000010694,
+      "total_ms": 123.70029999965482,
+      "prompt_tokens": 33,
+      "reply_tokens": 33,
+      "prefill_tok_s": 3342.1105934778225,
+      "decode_tok_s": 299.70029970029987
+    },
+    {
+      "prompt": "How often should I water a cactus?",
+      "reply": "Cacti should be watered every 1-2 weeks during the growing season, but avoid overwatering to prevent root rot.",
+      "ttft_ms": 15.641300000424962,
+      "total_ms": 113.94120000022667,
+      "prompt_tokens": 37,
+      "reply_tokens": 29,
+      "prefill_tok_s": 3369.4563336672463,
+      "decode_tok_s": 295.526342606746
+    },
+    {
+      "prompt": "Tell me a fun fact about the ocean.",
+      "reply": "The ocean is vast and deep, covering about 71% of the Earth's surface.",
+      "ttft_ms": 16.434999999546562,
+      "total_ms": 87.70239999921614,
+      "prompt_tokens": 37,
+      "reply_tokens": 20,
+      "prefill_tok_s": 3228.057930553124,
+      "decode_tok_s": 277.5850104094381
+    }
+  ]
+}
