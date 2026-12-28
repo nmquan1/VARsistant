@@ -51,27 +51,52 @@ sample played. Per-stage budgets will be set from the numbers measured in milest
 Developed on a laptop with an NVIDIA RTX 4050 Laptop GPU (6 GB VRAM).
 ASR, LLM and TTS have to fit together in that budget.
 
+## Results
+
+Every number here comes from a file in `bench/results/`. Nothing has been measured yet.
+
+| Metric | Simple pipeline | Streaming pipeline | Result file |
+|---|---|---|---|
+| Time to first audio, p50 / p95 | | | |
+| Peak GPU memory | | | |
+| Word error rate, 50 clips | | | |
+| Stop time after an interruption, p50 / p95 | n/a | | |
+
 ## Roadmap
 
-| # | Milestone | Done when |
-|---|---|---|
-| 0 | README and decisions | This file |
-| 1 | Environment | `uv` project, CUDA-enabled torch, GPU visible |
-| 2 | Model spikes | Each model runs alone from a CLI script; RTF / TTFT / VRAM recorded in `bench/` |
-| 3 | Offline pipeline | One command: wav in → wav out, with per-stage timings |
-| 4 | Streaming | First audio plays before the LLM finishes |
-| 5 | Minimal web | FastAPI WebSocket + one HTML page with push-to-talk |
-| 6 | Barge-in | Interrupting mid-sentence leaves nothing stuck |
-| 7 | Polish | React UI with latency waterfall, WER eval set |
+Each milestone links to its issues on GitHub; every issue has its own deadline and
+acceptance test.
 
-## Planned layout
+| Milestone | Due | Done when |
+|---|---|---|
+| M0 README and decisions | done | README and diagrams are on `main` |
+| M1 Environment | done | `uv` project, CUDA-enabled torch, native llama.cpp build |
+| [M2 Model spikes](https://github.com/nmquan1/VARsistant/milestone/1) | 2 Jan 2027 | Each model runs alone, then all three fit in 6 GB; numbers saved in `bench/results/` |
+| [M3 Simple pipeline](https://github.com/nmquan1/VARsistant/milestone/2) | 5 Jan 2027 | One command: wav in → wav out, with a timing per step, also with Wi-Fi off |
+| [M4 Streaming](https://github.com/nmquan1/VARsistant/milestone/3) | 9 Jan 2027 | The first audio always starts before the LLM finishes |
+| [M5 Benchmark](https://github.com/nmquan1/VARsistant/milestone/4) | 13 Jan 2027 | One command measures both pipelines on 50 clips |
+| [M6 Web demo and interruption](https://github.com/nmquan1/VARsistant/milestone/5) | 16 Jan 2027 | Hold-to-talk works in the browser; interrupting leaves nothing stuck |
+| [M7 Proof](https://github.com/nmquan1/VARsistant/milestone/6) | 19 Jan 2027 | Results table filled in, fresh clone works, tag `v0.1-proof` |
+| [M8 Two machines](https://github.com/nmquan1/VARsistant/milestone/7) | 22 Feb 2027 | LLM on a second machine compared with everything on the laptop |
+| [M9 Paper experiments](https://github.com/nmquan1/VARsistant/milestone/8) | 1 Mar 2027 | Single-machine settings compared; results frozen in tag `v0.2-paper` |
+| [M10 Paper](https://github.com/nmquan1/VARsistant/milestone/9) | 1 Apr 2027 | 4-page paper submitted to ISCA SSW 2027 |
+| [M11 Vietnamese](https://github.com/nmquan1/VARsistant/milestone/10) | 31 May 2027 | One full Vietnamese conversation on the 6 GB GPU |
+
+## Layout
+
+Folders marked "later" do not exist yet.
 
 ```
-backend/    FastAPI app, pipeline, ASR/LLM/TTS adapters, tests
-frontend/   push-to-talk UI and latency waterfall
-bench/      latency, RTF and WER scripts plus recorded clips
-scripts/    model download helpers
-diagram/    diagrams
+src/varsistant/domain/     interfaces and data types (no model libraries)
+src/varsistant/adapters/   Parakeet, llama.cpp and Kokoro adapters
+src/varsistant/pipeline/   simple and streaming pipelines
+src/varsistant/web/        FastAPI WebSocket app (later)
+web/                       the HTML page (later)
+bench/                     scripts, clip list, results/*.json, hardware.md
+scripts/                   setup and server scripts
+tests/unit                 tests without a GPU
+tests/gpu                  tests with a GPU (later)
+diagram/                   diagrams
 ```
 
 ## Contributing
