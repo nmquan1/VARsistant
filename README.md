@@ -3,7 +3,8 @@
 An offline, push-to-talk voice assistant that runs fully on a laptop GPU, built to
 **measure and budget latency** across every stage of a speech → LLM → speech pipeline.
 
-> Status: planning. Nothing runs yet — see [Roadmap](#roadmap).
+> Status: early development. Speech recognition and the LLM each run and are measured on
+> their own. Text-to-speech and the full pipeline are not built yet — see [Roadmap](#roadmap).
 
 ## How it works
 
@@ -24,8 +25,8 @@ mic ─► ASR ─► LLM (token stream) ─► sentence splitter ─► TTS (pe
 
 Diagrams (open with [Excalidraw](https://excalidraw.com) or the VS Code Excalidraw extension):
 
-- [`diagram/[M1]: Techstack.excalidraw`](<diagram/[M1]: Techstack.excalidraw>) — components and tech stack
-- [`diagram/[M1]: TTS Dataflow.excalidraw`](<diagram/[M1]: TTS Dataflow.excalidraw>) — how the data changes from voice in to voice out
+- [`diagram/techstack.excalidraw`](diagram/techstack.excalidraw) — components and tech stack
+- [`diagram/dataflow.excalidraw`](diagram/dataflow.excalidraw) — how the data changes from voice in to voice out
 
 ## Decisions
 
@@ -53,7 +54,9 @@ ASR, LLM and TTS have to fit together in that budget.
 
 ## Results
 
-Every number here comes from a file in `bench/results/`. Nothing has been measured yet.
+Every number here comes from a file in `bench/results/`. The full pipelines do not exist yet,
+so this table is empty. Single-stage results are already there: `llm.json` (LLM), `asr.json`
+and `asr_cpu.json` (speech recognition).
 
 | Metric | Simple pipeline | Streaming pipeline | Result file |
 |---|---|---|---|
@@ -97,6 +100,7 @@ scripts/                   setup and server scripts
 tests/unit                 tests without a GPU
 tests/gpu                  tests with a GPU (later)
 diagram/                   diagrams
+models/                    downloaded model files (not in git)
 ```
 
 ## Contributing

@@ -11,13 +11,14 @@ import asyncio
 import json
 import platform
 import re
-import statistics
 import subprocess
 import tempfile
 import time
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
+
+from common import gpu, summarize
 
 from varsistant.adapters.llamacpp_llm import LlamaCppLLM
 from varsistant.domain import Message
@@ -60,11 +61,6 @@ def counters(root_url: str) -> dict[str, float]:
     """Read llama-server's running totals. Two reads give the numbers for one request."""
     pairs = re.findall(r"^llamacpp:(\w+) (\S+)$", get(f"{root_url}/metrics"), re.MULTILINE)
     return {name: float(value) for name, value in pairs}
-
-
-def gpu(field: str) -> str:
-    command = ["nvidia-smi", f"--query-gpu={field}", "--format=csv,noheader,nounits"]
-    return subprocess.check_output(command, text=True).strip()
 
 
 def wait_until_ready(root_url: str, server: subprocess.Popen, timeout_s: float = 120) -> None:
@@ -111,15 +107,6 @@ async def run(root_url: str) -> list[dict]:
     llm = LlamaCppLLM(f"{root_url}/v1", MODEL.stem, cache_prompt=False)
     await ask(llm, root_url, WARM_UP)
     return [await ask(llm, root_url, prompt) for prompt in PROMPTS]
-
-
-def summarize(values: list[float]) -> dict[str, float]:
-    return {
-        "p50": statistics.median(values),
-        "p95": statistics.quantiles(values, n=20, method="inclusive")[-1],
-        "min": min(values),
-        "max": max(values),
-    }
 
 
 def main() -> None:

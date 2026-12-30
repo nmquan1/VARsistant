@@ -14,6 +14,5 @@ Software, read from `nvidia-smi` on 26 December 2026:
 | OS | Driver | CUDA version (driver) |
 |---|---|---|
 | Windows 11 Pro | 621.47 | 13.5 |
-| Linux | to be filled in before the first benchmark | |
 
-The setup scripts target Linux, so results need the Linux row.
+All results so far were measured on Windows. Add a Linux row before measuring there.

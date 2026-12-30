@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build llama.cpp natively with CUDA and download a small test model.
+# Linux only: build llama.cpp natively with CUDA and download a small test model.
 #
-# Network: github.com (clone; turn the MoMo VPN off first), huggingface.co (model).
+# Network: github.com (clone), huggingface.co (model).
 # Needs once, with sudo:  sudo apt install cmake build-essential
 #                         plus a CUDA toolkit that provides nvcc.
 #

@@ -2,8 +2,8 @@
 
 ## Workflow
 
-1. Branch from `main`, one branch per milestone or change:
-   `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `bench/<topic>`.
+1. Branch from `main`, one branch per issue:
+   `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `bench/<topic>`, `chore/<topic>`.
 2. Commit in small steps using [Conventional Commits](https://www.conventionalcommits.org):
    `feat(asr): add parakeet spike script`, `docs: add latency budget`.
 3. Open a pull request into `main`. Never push directly to `main`.
@@ -11,11 +11,9 @@
 
 ## Development setup
 
-Planned tooling (set up in milestone 1):
-
-- Python with [`uv`](https://docs.astral.sh/uv/) for environments and dependencies.
+- Python 3.12 with [`uv`](https://docs.astral.sh/uv/) for environments and dependencies.
 - `ruff` for lint and format, `pytest` for tests.
-- llama.cpp built natively with CUDA.
+- llama.cpp with CUDA: a prebuilt release on Windows, `scripts/setup_llama_cpp.sh` on Linux.
 - Frontend (later): `pnpm`, Vite, TypeScript, ESLint.
 
 Before opening a PR:

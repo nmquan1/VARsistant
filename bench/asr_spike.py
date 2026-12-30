@@ -11,7 +11,6 @@ Run python bench/download_asr.py first.
 import argparse
 import json
 import platform
-import statistics
 import subprocess
 import time
 from datetime import UTC, datetime
@@ -20,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile
+from common import gpu, summarize
 
 from varsistant.adapters.parakeet_asr import MODEL, ParakeetASR
 from varsistant.domain import AudioChunk
@@ -28,11 +28,6 @@ ROOT = Path(__file__).resolve().parent.parent
 CLIPS = ROOT / "bench" / "clips"
 MODEL_DIR = ROOT / "models" / "parakeet-v2"
 OUT = ROOT / "bench" / "results" / "asr.json"
-
-
-def gpu(field: str) -> str:
-    command = ["nvidia-smi", f"--query-gpu={field}", "--format=csv,noheader,nounits"]
-    return subprocess.check_output(command, text=True).strip()
 
 
 def load_clips() -> list[tuple[dict, AudioChunk]]:
@@ -72,15 +67,6 @@ def peak_memory_mib(asr: ParakeetASR, clips: list[tuple[dict, AudioChunk]]) -> i
         sampler.terminate()
     output, _ = sampler.communicate(timeout=10)
     return max(int(line) for line in output.split() if line.isdigit())
-
-
-def summarize(values: list[float]) -> dict[str, float]:
-    return {
-        "p50": statistics.median(values),
-        "p95": statistics.quantiles(values, n=20, method="inclusive")[-1],
-        "min": min(values),
-        "max": max(values),
-    }
 
 
 def main() -> None:
