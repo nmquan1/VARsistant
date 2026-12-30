@@ -9,7 +9,7 @@ the exact command to run it here.
 |---|---|---|---|
 | `llm_spike.py` | Time to first token and tokens/s on 20 prompts | `results/llm.json` | [#4](https://github.com/nmquan1/VARsistant/issues/4) |
 | `asr_spike.py` | Load time, real-time factor and peak GPU memory on 10 clips | `results/asr.json`, `results/asr_cpu.json` | [#5](https://github.com/nmquan1/VARsistant/issues/5) |
-| `tts_spike.py` | Time to first audio on 10 sentences, on CPU | `results/tts.json` | [#6](https://github.com/nmquan1/VARsistant/issues/6) |
+| `tts_spike.py` | Load time, time to first audio, real-time factor and peak GPU memory on 10 sentences | `results/tts.json`, `results/tts_cpu.json` | [#6](https://github.com/nmquan1/VARsistant/issues/6) |
 | to be named | Peak GPU memory with all three models loaded, 20 requests in a row | `results/vram.json` | [#9](https://github.com/nmquan1/VARsistant/issues/9) |
 | to be named | Both pipelines on 50 clips: p50/p95 per stage, time to first audio, peak GPU memory, WER | to be named | [#17](https://github.com/nmquan1/VARsistant/issues/17) |
 
@@ -24,6 +24,16 @@ uv run python bench/asr_spike.py --device cpu --out bench/results/asr_cpu.json
 The clips are 10 recordings from [LibriSpeech](https://www.openslr.org/12) test-clean (CC BY
 4.0), one per speaker, listed in `clips/asr.json`. They are read from books in a quiet room,
 so they say little about a laptop microphone.
+
+## Text-to-speech
+
+```bash
+uv run python bench/download_tts.py    # once: about 330 MB
+uv run python bench/tts_spike.py
+uv run python bench/tts_spike.py --device cpu --out bench/results/tts_cpu.json
+```
+
+Add `--save-audio FOLDER` to listen to the sentences.
 
 ## Rules
 
