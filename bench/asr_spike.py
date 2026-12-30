@@ -11,7 +11,6 @@ Run python bench/download_asr.py first.
 import argparse
 import json
 import platform
-import subprocess
 import time
 from datetime import UTC, datetime
 from importlib.metadata import version
@@ -19,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile
-from common import gpu, summarize
+from common import gpu, peak_memory_mib, summarize
 
 from varsistant.adapters.parakeet_asr import MODEL, ParakeetASR
 from varsistant.domain import AudioChunk
@@ -55,20 +54,6 @@ def measure(asr: ParakeetASR, clip: dict, audio: AudioChunk) -> dict:
     }
 
 
-def peak_memory_mib(asr: ParakeetASR, clips: list[tuple[dict, AudioChunk]]) -> int:
-    """Highest total GPU memory use seen while all clips run once more, sampled by nvidia-smi."""
-    command = ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"]
-    sampler = subprocess.Popen([*command, "-lms", "20"], stdout=subprocess.PIPE, text=True)
-    try:
-        time.sleep(0.5)
-        for _, audio in clips:
-            asr.transcribe(audio)
-    finally:
-        sampler.terminate()
-    output, _ = sampler.communicate(timeout=10)
-    return max(int(line) for line in output.split() if line.isdigit())
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
@@ -89,7 +74,7 @@ def main() -> None:
     warm_up_ms = (time.perf_counter() - start) * 1000
 
     results = [measure(asr, clip, audio) for clip, audio in clips]
-    peak = peak_memory_mib(asr, clips)
+    peak = peak_memory_mib(lambda: [asr.transcribe(audio) for _, audio in clips])
 
     result = {
         "date": datetime.now(UTC).isoformat(timespec="seconds"),

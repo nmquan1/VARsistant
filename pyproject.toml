@@ -5,6 +5,8 @@ description = "Offline push-to-talk voice assistant with a per-stage latency bud
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "en-core-web-sm",
+    "kokoro>=0.9.4",
     "numpy>=2.5.5",
     "onnx-asr[gpu,hub]>=0.13.0",
     "openai>=3.76.1",
@@ -32,6 +34,7 @@ dev = [
 # the CUDA major version the same as the one onnxruntime-gpu is built for.
 [tool.uv.sources]
 torch = { index = "pytorch-cu130" }
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
 
 [[tool.uv.index]]
 name = "pytorch-cu130"

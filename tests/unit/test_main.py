@@ -1,4 +1,4 @@
-"""The talk loop with a fake microphone, ASR and LLM."""
+"""The talk loop with a fake microphone, speaker and models."""
 
 from collections.abc import AsyncIterator, Sequence
 
@@ -28,6 +28,15 @@ class FakeLLM:
             yield piece
 
 
+class FakeTTS:
+    def synthesize(self, text: str) -> AudioChunk:
+        return AudioChunk(np.full(len(text), 0.5, dtype=np.float32), 24_000)
+
+
+def no_sound(audio: AudioChunk) -> None:
+    raise AssertionError("nothing should be played")
+
+
 def record() -> AudioChunk:
     return AudioChunk(np.zeros(16_000, dtype=np.float32), 16_000)
 
@@ -46,7 +55,7 @@ def press(monkeypatch):
 def test_speech_goes_to_the_llm_and_the_reply_is_remembered(press, capsys):
     press(2)
     llm = FakeLLM()
-    talk(FakeASR("Hello", "And now?"), llm, record)
+    talk(FakeASR("Hello", "And now?"), llm, None, record, no_sound)
 
     assert [m.content for m in llm.requests[1][1:]] == ["Hello", "Hi there", "And now?"]
     printed = capsys.readouterr().out
@@ -54,24 +63,31 @@ def test_speech_goes_to_the_llm_and_the_reply_is_remembered(press, capsys):
     assert "Bot: Hi there" in printed
 
 
+def test_the_whole_reply_is_spoken(press):
+    press(1)
+    played: list[AudioChunk] = []
+    talk(FakeASR("Hello"), FakeLLM(), FakeTTS(), record, played.append)
+    assert [len(audio.samples) for audio in played] == [len("Hi there")]
+
+
 def test_silence_is_not_sent_to_the_llm(press):
     press(1)
     llm = FakeLLM()
-    talk(FakeASR(""), llm, record)
+    talk(FakeASR(""), llm, None, record, no_sound)
     assert llm.requests == []
 
 
 def test_old_messages_are_dropped(press):
     press(12)
     llm = FakeLLM()
-    talk(FakeASR(*["again"] * 12), llm, record)
+    talk(FakeASR(*["again"] * 12), llm, None, record, no_sound)
     assert len(llm.requests[-1]) == 1 + HISTORY
     assert llm.requests[-1][1].role == "user"
 
 
 def test_asr_only_works_without_an_llm(press, capsys):
     press(1)
-    talk(FakeASR("Hello"), None, record)
+    talk(FakeASR("Hello"), None, None, record, no_sound)
     assert "Bot:" not in capsys.readouterr().out
 
 

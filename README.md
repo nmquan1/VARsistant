@@ -3,8 +3,8 @@
 An offline, push-to-talk voice assistant that runs fully on a laptop GPU, built to
 **measure and budget latency** across every stage of a speech → LLM → speech pipeline.
 
-> Status: early development. You can speak and read the reply. Text-to-speech and the full
-> pipeline are not built yet — see [Roadmap](#roadmap).
+> Status: early development. You can speak and hear the reply. The reply is spoken only after
+> it is complete; the streaming pipeline is not built yet — see [Roadmap](#roadmap).
 
 ## How it works
 
@@ -30,16 +30,17 @@ Diagrams (open with [Excalidraw](https://excalidraw.com) or the VS Code Excalidr
 
 ## Run it
 
-Today you speak and read the reply. Spoken replies come with text-to-speech.
+Press Enter, speak English, press Enter again, and listen to the reply.
 
 ```bash
-uv run varsistant               # speak, see your words and the reply
+uv run varsistant               # speak and hear the reply
+uv run varsistant --no-voice    # only read the reply
 uv run varsistant --asr-only    # only see your words
 ```
 
 It starts and stops llama-server by itself. It needs the llama.cpp server and the Qwen model
-(on Linux, `scripts/setup_llama_cpp.sh` gets both) and Parakeet
-(`uv run python bench/download_asr.py`). The paths are at the top of
+(on Linux, `scripts/setup_llama_cpp.sh` gets both), Parakeet
+(`uv run python bench/download_asr.py`) and Kokoro (`uv run python bench/download_tts.py`). The paths are at the top of
 `src/varsistant/llama_server.py`.
 
 ## Decisions
@@ -50,7 +51,7 @@ It starts and stops llama-server by itself. It needs the llama.cpp server and th
 | Input mode | Push-to-talk | Explicit end of speech, no echo cancellation needed |
 | ASR | [`nvidia/parakeet-tdt-0.6b-v2`](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) | English, punctuation + capitalization + word timestamps, 16 kHz mono input |
 | LLM | Small instruct model, Q4 GGUF, served by [llama.cpp](https://github.com/ggml-org/llama.cpp) (native, no Docker) | Streams tokens over an OpenAI-compatible API |
-| TTS | [`hexgrad/Kokoro-82M`](https://huggingface.co/hexgrad/Kokoro-82M) | 82M params, 24 kHz output, can run on CPU to free the GPU |
+| TTS | [`hexgrad/Kokoro-82M`](https://huggingface.co/hexgrad/Kokoro-82M) | 82M params, 24 kHz output. Runs on the GPU: on this CPU, medium and long sentences took over a second (`tts_cpu.json`). `--tts-device cpu` frees the GPU |
 | Barge-in | Button press = interrupt | Simplest; mic is only open while the button is held |
 | Backend | Python, FastAPI WebSocket, asyncio | One process hosts ASR, TTS and the pipeline |
 | Frontend | Plain HTML first, React + Vite + TypeScript later | Browser is needed for the mic and the waterfall |
@@ -70,7 +71,7 @@ ASR, LLM and TTS have to fit together in that budget.
 
 Every number here comes from a file in `bench/results/`. The full pipelines do not exist yet,
 so this table is empty. Single-stage results are already there: `llm.json` (LLM), `asr.json`
-and `asr_cpu.json` (speech recognition).
+and `asr_cpu.json` (speech recognition), `tts.json` and `tts_cpu.json` (text-to-speech).
 
 | Metric | Simple pipeline | Streaming pipeline | Result file |
 |---|---|---|---|
@@ -125,6 +126,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Model licenses
 
 - Parakeet TDT 0.6B v2: CC-BY-4.0 (attribution required).
-- Kokoro-82M: Apache-2.0.
+- Kokoro-82M: Apache-2.0. Its package uses phonemizer and espeak-ng, which are GPL-3.0.
 
 The project's own license is not chosen yet.
