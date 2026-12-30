@@ -1,0 +1,68 @@
+{
+  "source": "LibriSpeech test-clean, https://www.openslr.org/12, CC BY 4.0",
+  "dataset": "openslr/librispeech_asr",
+  "config": "clean",
+  "split": "test",
+  "clips": [
+    {
+      "row": 0,
+      "id": "6930-75918-0000",
+      "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+      "text": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS"
+    },
+    {
+      "row": 122,
+      "id": "1320-122612-0002",
+      "sha256": "bcf8ec844960246ee63b0c22e95beef40dfc0b6e5efae89ac7a0d78e5afe0c9b",
+      "text": "AFTER PROCEEDING A FEW MILES THE PROGRESS OF HAWKEYE WHO LED THE ADVANCE BECAME MORE DELIBERATE AND WATCHFUL"
+    },
+    {
+      "row": 240,
+      "id": "260-123288-0008",
+      "sha256": "a5c2e32c4274f3ba79b15c8639b6c187bdd4efa35224e041445e4b85fd500948",
+      "text": "THERE'S A HEAVY STORM COMING ON I CRIED POINTING TOWARDS THE HORIZON"
+    },
+    {
+      "row": 360,
+      "id": "2094-142345-0052",
+      "sha256": "11eb126ab920cc1698394a50a43a573d60489041ba23c16ee4085292fa9fe512",
+      "text": "I MUST COME ANOTHER DAY AND SEE YOUR HUSBAND I WANT TO HAVE A CONSULTATION WITH HIM ABOUT HORSES"
+    },
+    {
+      "row": 482,
+      "id": "7127-75946-0015",
+      "sha256": "20929b5de5ba7e3cd1a3affa1feaba18773d6d4f1bec4ebc4f79a2a9896da2c4",
+      "text": "SUDDENLY FOR THE PURPOSE OF RESTORING PEACE AND ORDER SPRING ACCOMPANIED BY HIS WHOLE COURT MADE HIS APPEARANCE"
+    },
+    {
+      "row": 600,
+      "id": "8463-294828-0022",
+      "sha256": "4b0b7f62860ac9f04945b08f79183b52c26f80eedd14ff829e2ff2aaa5143e3f",
+      "text": "WE'RE LEAVING ON THE ABRAHAM LINCOLN"
+    },
+    {
+      "row": 721,
+      "id": "7176-88083-0014",
+      "sha256": "2fa05e0a4bf64ca9bc2ba2380ce0c205fd0d247ff05651424570a6d911725613",
+      "text": "THE HAWK SAT UPON THE BRANCH AND WATCHED HIS QUARRY SWIMMING BENEATH THE SURFACE"
+    },
+    {
+      "row": 840,
+      "id": "1284-1180-0011",
+      "sha256": "a41a43899c14d0afd3b40b9663f0f2a805f97a211f2dfdac7333e7bc1e5f10f0",
+      "text": "I AM MY DEAR AND ALL STRANGERS ARE WELCOME TO MY HOME"
+    },
+    {
+      "row": 960,
+      "id": "5142-33396-0062",
+      "sha256": "72e8f50688c8982a113bbf75e8cefdd58cfbe7d6defe789e53498fee5b0331fa",
+      "text": "NOW SHE PUT HER HAND ON HIS ARM AND SMILED AND SAID"
+    },
+    {
+      "row": 1080,
+      "id": "2830-3980-0037",
+      "sha256": "62c20574eb50efc6fe488705db381eed7c002d59181c655bda54d4b95b40868a",
+      "text": "SO MUCH FOR THE TITLE OF THE EPISTLE NOW FOLLOWS THE GREETING OF THE APOSTLE VERSE THREE"
+    }
+  ]
+}

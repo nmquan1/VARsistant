@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-30T16:36:43+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "driver": "621.47",
+  "packages": {
+    "onnx-asr": "0.13.0",
+    "onnxruntime-gpu": "1.32.0",
+    "torch": "2.14.1+cu130"
+  },
+  "model": "nemo-parakeet-tdt-0.6b-v2",
+  "precision": "fp16",
+  "device": "cuda",
+  "gpu_before_load": {
+    "memory_used_mib": 1239,
+    "gpu_utilization_percent": 20
+  },
+  "load_s": 2.427228099999411,
+  "warm_up_ms": 664.829400000599,
+  "gpu_memory_peak_mib": 3218,
+  "gpu_memory_added_at_peak_mib": 1979,
+  "summary": {
+    "time_ms": {
+      "p50": 128.61590000011347,
+      "p95": 147.22059500022624,
+      "min": 80.64609999928507,
+      "max": 152.27630000026693
+    },
+    "rtf": {
+      "p50": 0.0271419400784081,
+      "p95": 0.04629740497846953,
+      "min": 0.010731350631974062,
+      "max": 0.05091524416130768
+    }
+  },
+  "clips": [
+    {
+      "clip": "6930-75918-0000",
+      "reference": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "text": "Concord returned to its place amidst the tents.",
+      "audio_s": 3.505,
+      "time_ms": 122.80579999969632,
+      "rtf": 0.03503731811688911
+    },
+    {
+      "clip": "1320-122612-0002",
+      "reference": "AFTER PROCEEDING A FEW MILES THE PROGRESS OF HAWKEYE WHO LED THE ADVANCE BECAME MORE DELIBERATE AND WATCHFUL",
+      "text": "After proceeding a few miles, the progress of Hawkeye, who led the advance, became more deliberate and watchful.",
+      "audio_s": 7.46,
+      "time_ms": 152.27630000026693,
+      "rtf": 0.02041237265419128
+    },
+    {
+      "clip": "260-123288-0008",
+      "reference": "THERE'S A HEAVY STORM COMING ON I CRIED POINTING TOWARDS THE HORIZON",
+      "text": "There's a heavy storm coming on I cried, pointing towards the horizon.",
+      "audio_s": 5.515,
+      "time_ms": 139.5935999998983,
+      "rtf": 0.025311622846763065
+    },
+    {
+      "clip": "2094-142345-0052",
+      "reference": "I MUST COME ANOTHER DAY AND SEE YOUR HUSBAND I WANT TO HAVE A CONSULTATION WITH HIM ABOUT HORSES",
+      "text": "I must come another day and see your husband. I want to have a consultation with him about horses.",
+      "audio_s": 6.53,
+      "time_ms": 133.3753999997498,
+      "rtf": 0.020425022970865205
+    },
+    {
+      "clip": "7127-75946-0015",
+      "reference": "SUDDENLY FOR THE PURPOSE OF RESTORING PEACE AND ORDER SPRING ACCOMPANIED BY HIS WHOLE COURT MADE HIS APPEARANCE",
+      "text": "Suddenly, for the purpose of restoring peace and order, Spring, accompanied by his whole court, made his appearance.",
+      "audio_s": 7.515,
+      "time_ms": 80.64609999928507,
+      "rtf": 0.010731350631974062
+    },
+    {
+      "clip": "8463-294828-0022",
+      "reference": "WE'RE LEAVING ON THE ABRAHAM LINCOLN",
+      "text": "We're leaving on the Abraham Lincoln.",
+      "audio_s": 2.355,
+      "time_ms": 119.90539999987959,
+      "rtf": 0.05091524416130768
+    },
+    {
+      "clip": "7176-88083-0014",
+      "reference": "THE HAWK SAT UPON THE BRANCH AND WATCHED HIS QUARRY SWIMMING BENEATH THE SURFACE",
+      "text": "The hawk sat upon the branch and watched his quarry swimming beneath the surface,",
+      "audio_s": 4.67,
+      "time_ms": 135.3447999999844,
+      "rtf": 0.028981755888647622
+    },
+    {
+      "clip": "1284-1180-0011",
+      "reference": "I AM MY DEAR AND ALL STRANGERS ARE WELCOME TO MY HOME",
+      "text": "I am, my dear, and all strangers are welcome to my home.",
+      "audio_s": 4.275,
+      "time_ms": 123.85640000047715,
+      "rtf": 0.028972257310053134
+    },
+    {
+      "clip": "5142-33396-0062",
+      "reference": "NOW SHE PUT HER HAND ON HIS ARM AND SMILED AND SAID",
+      "text": "Now she put her hand on his arm and smiled, and said,",
+      "audio_s": 2.9,
+      "time_ms": 117.89480000061303,
+      "rtf": 0.040653379310556216
+    },
+    {
+      "clip": "2830-3980-0037",
+      "reference": "SO MUCH FOR THE TITLE OF THE EPISTLE NOW FOLLOWS THE GREETING OF THE APOSTLE VERSE THREE",
+      "text": "So much for the title of the epistle, now follows the greeting of the apostle. VERSE three",
+      "audio_s": 6.42,
+      "time_ms": 141.0414000001765,
+      "rtf": 0.02196906542058824
+    }
+  ]
+}

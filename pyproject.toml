@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy>=2.5.5",
+    "onnx-asr[gpu,hub]>=0.13.0",
     "openai>=3.76.1",
     "torch>=2.9",
 ]
@@ -20,6 +21,7 @@ dev = [
     "pytest>=8",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.8",
+    "soundfile>=0.13",
 ]
 
 # CUDA build of torch. The driver reports CUDA 13.2, so cu130 wheels run on it.
