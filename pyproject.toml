@@ -6,9 +6,14 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "numpy>=2.5.5",
+    "onnx-asr[gpu,hub]>=0.13.0",
     "openai>=3.76.1",
+    "sounddevice>=0.5",
     "torch>=2.9",
 ]
+
+[project.scripts]
+varsistant = "varsistant.main:main"
 
 # Install src/varsistant as a package so `import varsistant` works everywhere.
 [build-system]
@@ -20,10 +25,11 @@ dev = [
     "pytest>=8",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.8",
+    "soundfile>=0.13",
 ]
 
-# CUDA build of torch. The driver reports CUDA 13.2, so cu130 wheels run on it.
-# If uv cannot find torch on this index, switch both lines to cu128.
+# CUDA 13.0 build of torch. ONNX Runtime also uses the CUDA files that come with it, so keep
+# the CUDA major version the same as the one onnxruntime-gpu is built for.
 [tool.uv.sources]
 torch = { index = "pytorch-cu130" }
 

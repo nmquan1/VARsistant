@@ -46,7 +46,8 @@ def test_domain_imports_no_heavy_libraries():
     # Fresh interpreter so modules loaded by other tests do not leak in.
     code = (
         "import sys, varsistant.domain; "
-        "print(','.join(m for m in ('torch', 'httpx') if m in sys.modules))"
+        "heavy = ('torch', 'onnxruntime', 'onnx_asr', 'openai', 'httpx'); "
+        "print(','.join(m for m in heavy if m in sys.modules))"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == ""
