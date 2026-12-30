@@ -8,8 +8,12 @@ dependencies = [
     "numpy>=2.5.5",
     "onnx-asr[gpu,hub]>=0.13.0",
     "openai>=3.76.1",
+    "sounddevice>=0.5",
     "torch>=2.9",
 ]
+
+[project.scripts]
+varsistant = "varsistant.main:main"
 
 # Install src/varsistant as a package so `import varsistant` works everywhere.
 [build-system]

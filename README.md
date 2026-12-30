@@ -3,8 +3,8 @@
 An offline, push-to-talk voice assistant that runs fully on a laptop GPU, built to
 **measure and budget latency** across every stage of a speech → LLM → speech pipeline.
 
-> Status: early development. Speech recognition and the LLM each run and are measured on
-> their own. Text-to-speech and the full pipeline are not built yet — see [Roadmap](#roadmap).
+> Status: early development. You can speak and read the reply. Text-to-speech and the full
+> pipeline are not built yet — see [Roadmap](#roadmap).
 
 ## How it works
 
@@ -27,6 +27,20 @@ Diagrams (open with [Excalidraw](https://excalidraw.com) or the VS Code Excalidr
 
 - [`diagram/techstack.excalidraw`](diagram/techstack.excalidraw) — components and tech stack
 - [`diagram/dataflow.excalidraw`](diagram/dataflow.excalidraw) — how the data changes from voice in to voice out
+
+## Run it
+
+Today you speak and read the reply. Spoken replies come with text-to-speech.
+
+```bash
+uv run varsistant               # speak, see your words and the reply
+uv run varsistant --asr-only    # only see your words
+```
+
+It starts and stops llama-server by itself. It needs the llama.cpp server and the Qwen model
+(on Linux, `scripts/setup_llama_cpp.sh` gets both) and Parakeet
+(`uv run python bench/download_asr.py`). The paths are at the top of
+`src/varsistant/llama_server.py`.
 
 ## Decisions
 
@@ -90,6 +104,7 @@ acceptance test.
 Folders marked "later" do not exist yet.
 
 ```
+src/varsistant/main.py     starts the app: `uv run varsistant`
 src/varsistant/domain/     interfaces and data types (no model libraries)
 src/varsistant/adapters/   Parakeet, llama.cpp and Kokoro adapters
 src/varsistant/pipeline/   simple and streaming pipelines
