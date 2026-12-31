@@ -64,10 +64,11 @@ The paths of the server and the LLM are at the top of `src/varsistant/llama_serv
 | Frontend | Plain HTML first, React + Vite + TypeScript later | Browser is needed for the mic and the waterfall |
 | Observability | Per-request timing JSON | OpenTelemetry / Jaeger deferred until after the MVP |
 
-## Latency budget (proposed)
+## Latency budget
 
 Target: **time to first audio < 1.5 s**, measured from button release to the first
-sample played. Per-stage budgets will be set from the numbers measured in milestone 2.
+sample played. The limit of each stage, and the measurements behind it, are in
+[bench/README.md](bench/README.md#spike-results-and-latency-budget).
 
 ## Hardware
 
