@@ -38,10 +38,17 @@ uv run varsistant --no-voice    # only read the reply
 uv run varsistant --asr-only    # only see your words
 ```
 
-It starts and stops llama-server by itself. It needs the llama.cpp server and the Qwen model
-(on Linux, `scripts/setup_llama_cpp.sh` gets both), Parakeet
-(`uv run python bench/download_asr.py`) and Kokoro (`uv run python bench/download_tts.py`). The paths are at the top of
-`src/varsistant/llama_server.py`.
+It starts and stops llama-server by itself. It needs the llama.cpp server (on Linux,
+`scripts/setup_llama_cpp.sh` builds it) and three models:
+
+```bash
+uv run python bench/download_asr.py    # Parakeet
+uv run python bench/download_llm.py    # Qwen3.5-2B
+uv run python bench/download_tts.py    # Kokoro
+```
+
+The paths of the server and the LLM are at the top of `src/varsistant/llama_server.py`. Use
+`--llm-model FILE` to try another LLM.
 
 ## Decisions
 
@@ -50,7 +57,7 @@ It starts and stops llama-server by itself. It needs the llama.cpp server and th
 | Language | English only | Best model coverage for small local models |
 | Input mode | Push-to-talk | Explicit end of speech, no echo cancellation needed |
 | ASR | [`nvidia/parakeet-tdt-0.6b-v2`](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) | English, punctuation + capitalization + word timestamps, 16 kHz mono input |
-| LLM | Small instruct model, Q4 GGUF, served by [llama.cpp](https://github.com/ggml-org/llama.cpp) (native, no Docker) | Streams tokens over an OpenAI-compatible API |
+| LLM | Qwen3.5-2B, Q4 GGUF, served by [llama.cpp](https://github.com/ggml-org/llama.cpp) (native, no Docker) | Streams tokens over an OpenAI-compatible API |
 | TTS | [`hexgrad/Kokoro-82M`](https://huggingface.co/hexgrad/Kokoro-82M) | 82M params, 24 kHz output. Runs on the GPU: on this CPU, medium and long sentences took over a second (`tts_cpu.json`). `--tts-device cpu` frees the GPU |
 | Barge-in | Button press = interrupt | Simplest; mic is only open while the button is held |
 | Backend | Python, FastAPI WebSocket, asyncio | One process hosts ASR, TTS and the pipeline |
@@ -72,6 +79,7 @@ ASR, LLM and TTS have to fit together in that budget.
 Every number here comes from a file in `bench/results/`. The full pipelines do not exist yet,
 so this table is empty. Single-stage results are already there: `llm.json` (LLM), `asr.json`
 and `asr_cpu.json` (speech recognition), `tts.json` and `tts_cpu.json` (text-to-speech).
+All three models together, with five different LLMs: [report](experiments/llm-choice/README.md).
 
 | Metric | Simple pipeline | Streaming pipeline | Result file |
 |---|---|---|---|
@@ -112,6 +120,7 @@ src/varsistant/pipeline/   simple and streaming pipelines
 src/varsistant/web/        FastAPI WebSocket app (later)
 web/                       the HTML page (later)
 bench/                     scripts, clip list, results/*.json, hardware.md
+experiments/               reports that compare options, one folder per question
 scripts/                   setup and server scripts
 tests/unit                 tests without a GPU
 tests/gpu                  tests with a GPU (later)
@@ -126,6 +135,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Model licenses
 
 - Parakeet TDT 0.6B v2: CC-BY-4.0 (attribution required).
+- Qwen3.5-2B: Apache-2.0.
 - Kokoro-82M: Apache-2.0. Its package uses phonemizer and espeak-ng, which are GPL-3.0.
 
 The project's own license is not chosen yet.

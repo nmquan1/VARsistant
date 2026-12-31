@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-30T19:22:04+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "driver": "621.47",
+  "llm_model": "LFM3-1.7B-Q4_K_M.gguf",
+  "server_flags": [
+    "--temp",
+    "0",
+    "--predict",
+    "128"
+  ],
+  "asr_device": "cuda",
+  "tts_device": "cuda",
+  "gap_s": 0,
+  "gpu_before_load": {
+    "memory_used_mib": 1210,
+    "gpu_utilization_percent": 1
+  },
+  "gpu_memory_total_mib": 6141,
+  "gpu_memory_peak_mib": 5728,
+  "gpu_memory_headroom_mib": 413,
+  "gpu_memory_added_at_peak_mib": 4518,
+  "summary": {
+    "asr_ms": {
+      "p50": 109.6087499990972,
+      "p95": 133.60985500057723,
+      "min": 36.8890999998257,
+      "max": 134.4336000001931
+    },
+    "llm_first_piece_ms": {
+      "p50": 29.07030000096711,
+      "p95": 739.5877500010101,
+      "min": 17.997899998590583,
+      "max": 806.3470999986748
+    },
+    "llm_ms": {
+      "p50": 415.41344999859575,
+      "p95": 995.2401449972967,
+      "min": 86.28269999826443,
+      "max": 1030.0356999978248
+    },
+    "tts_ms": {
+      "p50": 394.07980000032694,
+      "p95": 1082.0133450009962,
+      "min": 108.45400000107475,
+      "max": 1113.4060000003956
+    },
+    "total_ms": {
+      "p50": 911.0299499989196,
+      "p95": 2138.169850000304,
+      "min": 235.74839999855612,
+      "max": 2250.8787999977358
+    }
+  },
+  "requests": [
+    {
+      "question": "What is the capital of Australia?",
+      "heard": "What is the capital of Australia?",
+      "reply": "The capital of Australia is Canberra.",
+      "question_s": 2.375,
+      "reply_s": 2.85,
+      "asr_ms": 41.011699999216944,
+      "llm_first_piece_ms": 17.997899998590583,
+      "llm_ms": 86.28269999826443,
+      "tts_ms": 108.45400000107475,
+      "total_ms": 235.74839999855612
+    },
+    {
+      "question": "How long should I boil an egg?",
+      "heard": "How long should I boil an egg?",
+      "reply": "For a soft-boiled egg, 9–12 minutes; for hard-boiled, 10–12 minutes. Start timing when the water reaches a rolling boil and remove when it begins to steam.</think>For a soft-boiled egg, 9–12 minutes; for hard-boiled, 10–12 minutes. Start timing when the water reaches a rolling boil and remove when it begins to steam.",
+      "question_s": 2.125,
+      "reply_s": 20.7,
+      "asr_ms": 133.56650000059744,
+      "llm_first_piece_ms": 27.09809999942081,
+      "llm_ms": 677.1212999992713,
+      "tts_ms": 539.7101999988081,
+      "total_ms": 1350.3979999986768
+    },
+    {
+      "question": "Why is the sky blue?",
+      "heard": "Why is the sky blue?",
+      "reply": "The sky appears blue because of Rayleigh scattering: sunlight interacts with atmospheric molecules, and shorter (blue) wavelengths scatter more than longer (red) ones, spreading blue light across the sky.",
+      "question_s": 1.875,
+      "reply_s": 13.025,
+      "asr_ms": 134.4336000001931,
+      "llm_first_piece_ms": 29.54909999971278,
+      "llm_ms": 333.4027999990212,
+      "tts_ms": 338.7172000002465,
+      "total_ms": 806.5535999994609
+    },
+    {
+      "question": "Give me a tip for sleeping better.",
+      "heard": "Give me a tip for sleeping better.",
+      "reply": "Try keeping your bedroom cool and dark, and avoid screens before bed to help you fall asleep faster.",
+      "question_s": 2.35,
+      "reply_s": 6.775,
+      "asr_ms": 44.90749999968102,
+      "llm_first_piece_ms": 29.30200000264449,
+      "llm_ms": 186.7643000005046,
+      "tts_ms": 188.40629999976954,
+      "total_ms": 420.07809999995516
+    },
+    {
+      "question": "What does a graphics card do?",
+      "heard": "What does a graphics card do?",
+      "reply": "A graphics card (GPU) renders images and video, handles 3D graphics, and accelerates game/animation processing for your computer's display. It doesn't process text or run general software like a CPU.\n\nIn short: it turns pixels into what you see on screen—especially fast, detailed visuals.",
+      "question_s": 2.075,
+      "reply_s": 21.125,
+      "asr_ms": 125.9438000015507,
+      "llm_first_piece_ms": 29.243299999507144,
+      "llm_ms": 552.2176999984367,
+      "tts_ms": 558.678699999291,
+      "total_ms": 1236.8401999992784
+    },
+    {
+      "question": "How many minutes are there in a day?",
+      "heard": "How many minutes are there in a day?",
+      "reply": "There are 1440 minutes in a day (24 hours × 60 minutes per hour).",
+      "question_s": 2.325,
+      "reply_s": 5.7,
+      "asr_ms": 40.64750000179629,
+      "llm_first_piece_ms": 28.984299999137875,
+      "llm_ms": 178.02039999878616,
+      "tts_ms": 159.03070000058506,
+      "total_ms": 377.6986000011675
+    },
+    {
+      "question": "Suggest a quick breakfast.",
+      "heard": "Suggest a quick breakfast.",
+      "reply": "Try a quick avocado toast with a poached egg and a drizzle of lemon juice — ready in minutes, healthy, and satisfying!",
+      "question_s": 2.075,
+      "reply_s": 7.7,
+      "asr_ms": 36.8890999998257,
+      "llm_first_piece_ms": 29.011200000240933,
+      "llm_ms": 262.0629999983066,
+      "tts_ms": 207.59240000188584,
+      "total_ms": 506.54450000001816
+    },
+    {
+      "question": "What is the difference between weather and climate?",
+      "heard": "What is the difference between weather and climate?",
+      "reply": "Weather refers to short-term atmospheric conditions like temperature, rain, and wind on a given day, while climate describes long-term patterns of weather over years or decades. In short: weather is what you feel today; climate is what you expect over time.",
+      "question_s": 2.875,
+      "reply_s": 16.325,
+      "asr_ms": 127.20569999873987,
+      "llm_first_piece_ms": 28.528999999252846,
+      "llm_ms": 414.7634000000835,
+      "tts_ms": 391.27670000016224,
+      "total_ms": 933.2457999989856
+    },
+    {
+      "question": "How do I remove a coffee stain from a shirt?",
+      "heard": "How do I remove a coffee stain from a shirt?",
+      "reply": "Mix a solution of water and hydrogen peroxide (3%), apply it to the stain, let it sit for 10 minutes, then rinse and wash as usual. Alternatively, try a mixture of baking soda and water first. Let me know if you need more detail!",
+      "question_s": 2.8,
+      "reply_s": 16.25,
+      "asr_ms": 50.45909999898868,
+      "llm_first_piece_ms": 29.801299999235198,
+      "llm_ms": 441.4720999993733,
+      "tts_ms": 396.88290000049165,
+      "total_ms": 888.8140999988536
+    },
+    {
+      "question": "Who wrote Romeo and Juliet?",
+      "heard": "Who wrote Romeo and Juliet?",
+      "reply": "Romeo and Juliet was written by William Shakespeare.",
+      "question_s": 2.175,
+      "reply_s": 3.6,
+      "asr_ms": 122.89740000051097,
+      "llm_first_piece_ms": 28.25440000015078,
+      "llm_ms": 114.82099999921047,
+      "tts_ms": 116.92210000182968,
+      "total_ms": 354.6405000015511
+    },
+    {
+      "question": "What is a good way to start learning Python?",
+      "heard": "What is a good way to start learning Python?",
+      "reply": "Start with the official tutorial and practice small scripts daily—like printing, loops, and functions—to build confidence before diving into projects. Use interactive platforms like Codecademy or freeCodeCamp for hands-on exercises, then move on to real-world examples once you're comfortable.</think>Start with the official Python tutorial and do simple exercises daily; then use interactive sites for practice before tackling bigger projects.",
+      "question_s": 2.625,
+      "reply_s": 27.825,
+      "asr_ms": 119.60479999834206,
+      "llm_first_piece_ms": 26.487600000109524,
+      "llm_ms": 634.2507000008482,
+      "tts_ms": 674.077200001193,
+      "total_ms": 1427.9327000003832
+    },
+    {
+      "question": "Why do cats purr?",
+      "heard": "Why do cats purr?",
+      "reply": "Cats purr to communicate, soothe themselves, and sometimes mark their territory—like a built-in lullaby for kittens or a way to signal contentment. It’s also linked to healing properties in some studies!",
+      "question_s": 1.75,
+      "reply_s": 12.7,
+      "asr_ms": 119.90430000150809,
+      "llm_first_piece_ms": 31.144799999310635,
+      "llm_ms": 396.00009999776375,
+      "tts_ms": 308.48750000222935,
+      "total_ms": 824.3919000015012
+    },
+    {
+      "question": "Explain what an operating system is.",
+      "heard": "Explain what an operating system is.",
+      "reply": "An operating system (OS) is software that manages computer hardware and software resources, handling tasks like process scheduling, memory allocation, file management, and providing user interfaces for interacting with the machine. It acts as a bridge between users and underlying hardware components.",
+      "question_s": 2.875,
+      "reply_s": 20.15,
+      "asr_ms": 70.39270000313991,
+      "llm_first_piece_ms": 28.848699999798555,
+      "llm_ms": 416.063499997108,
+      "tts_ms": 481.3177000032738,
+      "total_ms": 967.7739000035217
+    },
+    {
+      "question": "How far away is the Moon?",
+      "heard": "How far away is the moon?",
+      "reply": "About 384,400 kilometers (238,855 miles) from Earth right now. It varies slightly as it orbits.",
+      "question_s": 2.025,
+      "reply_s": 11.45,
+      "asr_ms": 39.94299999976647,
+      "llm_first_piece_ms": 29.129400001693284,
+      "llm_ms": 216.336900000897,
+      "tts_ms": 284.4015999980911,
+      "total_ms": 540.6814999987546
+    },
+    {
+      "question": "What should I pack for a rainy weekend trip?",
+      "heard": "What should I pack for a rainy weekend trip?",
+      "reply": "Pack waterproof shoes, an umbrella, raincoat, and layers for warmth; bring snacks and a reusable water bottle too.",
+      "question_s": 2.65,
+      "reply_s": 7.75,
+      "asr_ms": 120.92619999748422,
+      "llm_first_piece_ms": 27.37160000106087,
+      "llm_ms": 228.14149999976507,
+      "tts_ms": 202.58520000061253,
+      "total_ms": 551.6528999978618
+    },
+    {
+      "question": "How does a microwave heat food?",
+      "heard": "How does a microwave heat food?",
+      "reply": "A microwave heats food by using microwaves, which generate electromagnetic waves that cause water molecules inside the food to vibrate and produce heat through friction. The energy is absorbed unevenly, leading to hot spots and even cooking if not evenly distributed.</think>Microwaves use radiofrequency waves to make water molecules in food vibrate, creating heat via molecular friction; this can cook unevenly unless you rotate or stir the food.",
+      "question_s": 2.35,
+      "reply_s": 28.95,
+      "asr_ms": 41.31530000086059,
+      "llm_first_piece_ms": 28.971399999136338,
+      "llm_ms": 690.2773000001616,
+      "tts_ms": 845.2409999990778,
+      "total_ms": 1576.8336000001
+    },
+    {
+      "question": "Give me one idea for a birthday present.",
+      "heard": "Give me one idea for a birthday present.",
+      "reply": "A personalized star map showing the night sky on the date and location of their birth, with constellations they were born under highlighted.",
+      "question_s": 2.9,
+      "reply_s": 8.475,
+      "asr_ms": 111.78039999867906,
+      "llm_first_piece_ms": 222.0203000033507,
+      "llm_ms": 432.3684000009962,
+      "tts_ms": 1080.3611000010278,
+      "total_ms": 1624.509900000703
+    },
+    {
+      "question": "What is machine learning?",
+      "heard": "What is machine learning?",
+      "reply": "Machine learning is a branch of AI where computers learn patterns from data without being explicitly programmed for each task, using algorithms to improve performance over time.",
+      "question_s": 1.875,
+      "reply_s": 11.475,
+      "asr_ms": 107.43709999951534,
+      "llm_first_piece_ms": 806.3470999986748,
+      "llm_ms": 1030.0356999978248,
+      "tts_ms": 1113.4060000003956,
+      "total_ms": 2250.8787999977358
+    },
+    {
+      "question": "How often should I water a cactus?",
+      "heard": "How often should I water a cactus?",
+      "reply": "Water your cactus only when the soil is completely dry, typically every 2–3 weeks depending on light and temperature; overwatering can cause root rot.",
+      "question_s": 2.575,
+      "reply_s": 10.075,
+      "asr_ms": 47.33510000005481,
+      "llm_first_piece_ms": 732.2213999977976,
+      "llm_ms": 993.4087999972689,
+      "tts_ms": 1038.1546999997227,
+      "total_ms": 2078.8985999970464
+    },
+    {
+      "question": "Tell me a fun fact about the ocean.",
+      "heard": "Tell me a fun fact about the ocean.",
+      "reply": "The ocean covers more than 70% of Earth's surface and holds enough water to rise over 60 meters if all ice caps melted!",
+      "question_s": 2.475,
+      "reply_s": 8.85,
+      "asr_ms": 114.45670000102837,
+      "llm_first_piece_ms": 736.074100001133,
+      "llm_ms": 955.0629000004847,
+      "tts_ms": 1062.7181999989261,
+      "total_ms": 2132.237800000439
+    }
+  ]
+}

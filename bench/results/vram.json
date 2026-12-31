@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-30T19:03:43+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "driver": "621.47",
+  "llm_model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "server_flags": [
+    "--temp",
+    "0",
+    "--predict",
+    "128"
+  ],
+  "asr_device": "cuda",
+  "tts_device": "cuda",
+  "gap_s": 0,
+  "gpu_before_load": {
+    "memory_used_mib": 1386,
+    "gpu_utilization_percent": 33
+  },
+  "gpu_memory_total_mib": 6141,
+  "gpu_memory_peak_mib": 4908,
+  "gpu_memory_headroom_mib": 1233,
+  "gpu_memory_added_at_peak_mib": 3522,
+  "summary": {
+    "asr_ms": {
+      "p50": 130.13769999997749,
+      "p95": 238.10175499911566,
+      "min": 43.43399999925168,
+      "max": 333.70319999812637
+    },
+    "llm_first_piece_ms": {
+      "p50": 20.58460000080231,
+      "p95": 24.223080000410846,
+      "min": 9.422700000868645,
+      "max": 24.914300000091316
+    },
+    "llm_ms": {
+      "p50": 129.40429999980552,
+      "p95": 200.0413200003095,
+      "min": 36.62790000089444,
+      "max": 240.77769999712473
+    },
+    "tts_ms": {
+      "p50": 250.3067000016017,
+      "p95": 385.50499999910244,
+      "min": 110.25069999959669,
+      "max": 423.69310000140104
+    },
+    "total_ms": {
+      "p50": 494.47590000090713,
+      "p95": 696.54911500038,
+      "min": 190.31259999974282,
+      "max": 712.8722999987076
+    }
+  },
+  "requests": [
+    {
+      "question": "What is the capital of Australia?",
+      "heard": "What is the capital of Australia?",
+      "reply": "The capital of Australia is Canberra.",
+      "question_s": 2.375,
+      "reply_s": 2.85,
+      "asr_ms": 43.43399999925168,
+      "llm_first_piece_ms": 9.422700000868645,
+      "llm_ms": 36.62790000089444,
+      "tts_ms": 110.25069999959669,
+      "total_ms": 190.31259999974282
+    },
+    {
+      "question": "How long should I boil an egg?",
+      "heard": "How long should I boil an egg?",
+      "reply": "Boil an egg for about 4-5 minutes for medium-boiled eggs, or 7-8 minutes for fully cooked eggs.",
+      "question_s": 2.125,
+      "reply_s": 6.425,
+      "asr_ms": 142.7650999976322,
+      "llm_first_piece_ms": 24.186700000427663,
+      "llm_ms": 133.82930000079796,
+      "tts_ms": 186.33860000045388,
+      "total_ms": 462.93299999888404
+    },
+    {
+      "question": "Why is the sky blue?",
+      "heard": "Why is the sky blue?",
+      "reply": "The sky is blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere, particularly water vapor and nitrogen oxides.",
+      "question_s": 1.875,
+      "reply_s": 9.65,
+      "asr_ms": 129.75659999938216,
+      "llm_first_piece_ms": 19.908300000679446,
+      "llm_ms": 143.0462999996962,
+      "tts_ms": 265.78240000162623,
+      "total_ms": 538.5853000007046
+    },
+    {
+      "question": "Give me a tip for sleeping better.",
+      "heard": "Give me a tip for sleeping better.",
+      "reply": "Try to create a consistent sleep schedule, avoid stimulating activities before bedtime, and establish a relaxing bedtime routine.",
+      "question_s": 2.35,
+      "reply_s": 8.95,
+      "asr_ms": 64.95559999893885,
+      "llm_first_piece_ms": 21.83580000200891,
+      "llm_ms": 115.03020000236575,
+      "tts_ms": 260.5320999973628,
+      "total_ms": 440.5178999986674
+    },
+    {
+      "question": "What does a graphics card do?",
+      "heard": "What does a graphics card do?",
+      "reply": "A graphics card is essential for rendering images, videos, and animations, allowing computers to display and display images and videos on the screen.",
+      "question_s": 2.075,
+      "reply_s": 10.1,
+      "asr_ms": 174.38899999979185,
+      "llm_first_piece_ms": 18.50610000110464,
+      "llm_ms": 136.942099998123,
+      "tts_ms": 297.9110000014771,
+      "total_ms": 609.2420999993919
+    },
+    {
+      "question": "How many minutes are there in a day?",
+      "heard": "How many minutes are there in a day?",
+      "reply": "There are 24 hours in a day.",
+      "question_s": 2.325,
+      "reply_s": 2.4,
+      "asr_ms": 60.75159999818425,
+      "llm_first_piece_ms": 21.437700001115445,
+      "llm_ms": 70.93499999973574,
+      "tts_ms": 139.33860000179266,
+      "total_ms": 271.02519999971264
+    },
+    {
+      "question": "Suggest a quick breakfast.",
+      "heard": "Suggest a quick breakfast.",
+      "reply": "Egg omelet with toast and fruit.",
+      "question_s": 2.075,
+      "reply_s": 2.35,
+      "asr_ms": 58.293900001444854,
+      "llm_first_piece_ms": 19.75269999820739,
+      "llm_ms": 69.17270000121789,
+      "tts_ms": 130.3234999977576,
+      "total_ms": 257.79010000042035
+    },
+    {
+      "question": "What is the difference between weather and climate?",
+      "heard": "What is the difference between weather and climate?",
+      "reply": "Weather refers to the current state of the atmosphere, while climate is a long-term average of weather over a period of time.",
+      "question_s": 2.875,
+      "reply_s": 7.875,
+      "asr_ms": 205.66250000047148,
+      "llm_first_piece_ms": 20.232400001987116,
+      "llm_ms": 129.72570000056294,
+      "tts_ms": 247.01880000066012,
+      "total_ms": 582.4070000016945
+    },
+    {
+      "question": "How do I remove a coffee stain from a shirt?",
+      "heard": "How do I remove a coffee stain from a shirt?",
+      "reply": "To remove a coffee stain from a shirt, use a mixture of 1 tablespoon of baking soda and 1 tablespoon of water. Apply it to the stain, let it sit for 10-15 minutes, then wash the shirt as usual.",
+      "question_s": 2.8,
+      "reply_s": 13.425,
+      "asr_ms": 76.50720000310685,
+      "llm_first_piece_ms": 22.770699997636257,
+      "llm_ms": 240.77769999712473,
+      "tts_ms": 377.9065000016999,
+      "total_ms": 695.1914000019315
+    },
+    {
+      "question": "Who wrote Romeo and Juliet?",
+      "heard": "Who wrote Romeo and Juliet?",
+      "reply": "Romeo and Juliet was written by William Shakespeare.",
+      "question_s": 2.175,
+      "reply_s": 3.6,
+      "asr_ms": 233.07009999916772,
+      "llm_first_piece_ms": 19.620600000052946,
+      "llm_ms": 70.84340000074008,
+      "tts_ms": 188.6333000002196,
+      "total_ms": 492.5468000001274
+    },
+    {
+      "question": "What is a good way to start learning Python?",
+      "heard": "What is a good way to start learning Python?",
+      "reply": "Start with Python basics, then move on to more advanced topics like data structures, functions, and loops.",
+      "question_s": 2.625,
+      "reply_s": 7.05,
+      "asr_ms": 333.70319999812637,
+      "llm_first_piece_ms": 18.486400000256253,
+      "llm_ms": 112.23439999957918,
+      "tts_ms": 249.75240000276244,
+      "total_ms": 695.690000000468
+    },
+    {
+      "question": "Why do cats purr?",
+      "heard": "Why do cats purr?",
+      "reply": "Cats purr to communicate with each other, express affection, and relieve stress.",
+      "question_s": 1.75,
+      "reply_s": 5.025,
+      "asr_ms": 184.84520000129123,
+      "llm_first_piece_ms": 23.424699997121934,
+      "llm_ms": 107.81370000040624,
+      "tts_ms": 203.74609999998938,
+      "total_ms": 496.40500000168686
+    },
+    {
+      "question": "Explain what an operating system is.",
+      "heard": "Explain what an operating system is.",
+      "reply": "An operating system is a software program that manages computer hardware and software resources, providing a user interface, and managing system tasks such as file management, device management, and system calls.",
+      "question_s": 2.875,
+      "reply_s": 14.15,
+      "asr_ms": 55.39370000042254,
+      "llm_first_piece_ms": 20.936799999617506,
+      "llm_ms": 197.89730000047712,
+      "tts_ms": 423.69310000140104,
+      "total_ms": 676.9841000023007
+    },
+    {
+      "question": "How far away is the Moon?",
+      "heard": "How far away is the moon?",
+      "reply": "The moon is approximately 384,400 kilometers (238,855 miles) away from Earth.",
+      "question_s": 2.025,
+      "reply_s": 10.25,
+      "asr_ms": 70.16959999964456,
+      "llm_first_piece_ms": 24.914300000091316,
+      "llm_ms": 149.1980999999214,
+      "tts_ms": 303.40829999840935,
+      "total_ms": 522.7759999979753
+    },
+    {
+      "question": "What should I pack for a rainy weekend trip?",
+      "heard": "What should I pack for a rainy weekend trip?",
+      "reply": "For a rainy weekend trip, consider packing waterproof bags, a waterproof umbrella, raincoat, rain boots, a waterproof hat, a waterproof phone case, and a waterproof camera or camera bag.",
+      "question_s": 2.65,
+      "reply_s": 12.225,
+      "asr_ms": 134.93410000228323,
+      "llm_first_piece_ms": 16.51499999934458,
+      "llm_ms": 169.3892000002961,
+      "tts_ms": 341.21139999842853,
+      "total_ms": 645.5347000010079
+    },
+    {
+      "question": "How does a microwave heat food?",
+      "heard": "How does a microwave heat food?",
+      "reply": "A microwave heats food by converting electrical energy into heat energy, which is then transferred to the food through convection and conduction.",
+      "question_s": 2.35,
+      "reply_s": 9.325,
+      "asr_ms": 55.920200000400655,
+      "llm_first_piece_ms": 23.000199998932658,
+      "llm_ms": 134.44089999757125,
+      "tts_ms": 282.3869999992894,
+      "total_ms": 472.7480999972613
+    },
+    {
+      "question": "Give me one idea for a birthday present.",
+      "heard": "Give me one idea for a birthday present.",
+      "reply": "A personalized photo album filled with memories and photos of your special person.",
+      "question_s": 2.9,
+      "reply_s": 5.625,
+      "asr_ms": 130.5188000005728,
+      "llm_first_piece_ms": 19.63189999878523,
+      "llm_ms": 76.26629999867873,
+      "tts_ms": 156.520399999863,
+      "total_ms": 363.30549999911455
+    },
+    {
+      "question": "What is machine learning?",
+      "heard": "What is machine learning?",
+      "reply": "Machine learning is a subset of artificial intelligence that involves the design and development of algorithms that enable systems to learn from and make predictions or decisions based on data.",
+      "question_s": 1.875,
+      "reply_s": 12.85,
+      "asr_ms": 179.8300999980711,
+      "llm_first_piece_ms": 23.66729999994277,
+      "llm_ms": 149.54710000165505,
+      "tts_ms": 383.49509999898146,
+      "total_ms": 712.8722999987076
+    },
+    {
+      "question": "How often should I water a cactus?",
+      "heard": "How often should I water a cactus?",
+      "reply": "Cacti should be watered every 1-2 weeks during the growing season, but avoid overwatering.",
+      "question_s": 2.575,
+      "reply_s": 5.975,
+      "asr_ms": 69.27770000038436,
+      "llm_first_piece_ms": 22.292300000117393,
+      "llm_ms": 129.0828999990481,
+      "tts_ms": 250.86100000044098,
+      "total_ms": 449.22159999987343
+    },
+    {
+      "question": "Tell me a fun fact about the ocean.",
+      "heard": "Tell me a fun fact about the ocean.",
+      "reply": "The ocean is vast and deep, covering about 71% of the Earth's surface.",
+      "question_s": 2.475,
+      "reply_s": 5.475,
+      "asr_ms": 198.07239999863668,
+      "llm_first_piece_ms": 18.11729999826639,
+      "llm_ms": 104.67589999825577,
+      "tts_ms": 179.35180000131368,
+      "total_ms": 482.10009999820613
+    }
+  ]
+}

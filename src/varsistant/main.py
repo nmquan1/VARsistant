@@ -10,6 +10,7 @@ import asyncio
 import time
 from collections.abc import Callable
 from contextlib import nullcontext
+from pathlib import Path
 
 import numpy as np
 
@@ -89,6 +90,7 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--asr-only", action="store_true", help="only write down what I say")
     mode.add_argument("--no-voice", action="store_true", help="show the reply without speaking it")
+    parser.add_argument("--llm-model", type=Path, default=llama_server.MODEL, help="a .gguf file")
     parser.add_argument("--asr-device", choices=["cuda", "cpu"], default="cuda")
     parser.add_argument("--tts-device", choices=["cuda", "cpu"], default="cuda")
     args = parser.parse_args()
@@ -101,7 +103,7 @@ def main() -> None:
     try:
         if not args.asr_only:
             print("Starting llama-server...", flush=True)
-        with nullcontext() if args.asr_only else llama_server.running() as url:
+        with nullcontext() if args.asr_only else llama_server.running(args.llm_model) as url:
             print("Loading Parakeet...", flush=True)
             asr = ParakeetASR(ASR_MODEL_DIR, device=args.asr_device)
             asr.transcribe(AudioChunk(np.zeros(32_000, dtype=np.float32), 16_000))  # warm up

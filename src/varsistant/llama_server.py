@@ -1,5 +1,6 @@
 """Start and stop a local llama-server. It listens on this computer only."""
 
+import socket
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,7 @@ if sys.platform == "win32":
     SERVER = OPT / "llama.cpp-b13368" / "llama-server.exe"
 else:  # where scripts/setup_llama_cpp.sh builds it
     SERVER = OPT / "llama.cpp" / "build" / "bin" / "llama-server"
-MODEL = ROOT / "models" / "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+MODEL = ROOT / "models" / "Qwen3.5-2B-Q4_K_M.gguf"
 PORT = 8080
 
 
@@ -35,11 +36,13 @@ def command(
         *(str(server), "--model", str(model)),
         *("--host", "127.0.0.1", "--port", str(port)),
         *("--ctx-size", str(ctx_size), "--n-gpu-layers", str(gpu_layers)),
+        *("--parallel", "1"),  # one user, so no memory for more conversations
+        *("--reasoning", "off"),  # silent thinking would delay the first word
         *extra,
     ]
 
 
-def is_ready(port: int = PORT) -> bool:
+def is_ready(port: int) -> bool:
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=2):
             return True
@@ -47,19 +50,21 @@ def is_ready(port: int = PORT) -> bool:
         return False
 
 
+def free_port() -> int:
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))  # 0 = let the system choose
+        return probe.getsockname()[1]
+
+
 @contextmanager
-def running(port: int = PORT, timeout_s: float = 120) -> Iterator[str]:
-    """Give the API address of a ready server, and stop the server afterwards.
-
-    A server that already runs on this port is used as it is, and is not stopped.
-    """
-    url = f"http://127.0.0.1:{port}/v1"
-    if is_ready(port):
-        yield url
-        return
-
+def running(
+    model: Path = MODEL, *, extra: Sequence[str] = (), timeout_s: float = 120
+) -> Iterator[str]:
+    """Start a server on a free port, give its API address, and stop it afterwards."""
+    port = free_port()
+    line = command(model=model, port=port, extra=extra)
     with tempfile.TemporaryFile() as log:
-        server = subprocess.Popen(command(port=port), stdout=log, stderr=subprocess.STDOUT)
+        server = subprocess.Popen(line, stdout=log, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic() + timeout_s
             while not is_ready(port):
@@ -70,7 +75,7 @@ def running(port: int = PORT, timeout_s: float = 120) -> Iterator[str]:
                 if time.monotonic() > deadline:
                     raise TimeoutError("llama-server was not ready in time")
                 time.sleep(0.2)
-            yield url
+            yield f"http://127.0.0.1:{port}/v1"
         finally:
             server.terminate()
             server.wait(timeout=30)
