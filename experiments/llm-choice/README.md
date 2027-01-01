@@ -8,7 +8,8 @@ Issue: [#9](https://github.com/nmquan1/VARsistant/issues/9).
 - All three models fit on the 6 GB GPU with Qwen2.5-0.5B: the peak is 4908 of 6141 MiB, and
   20 requests in a row finish without a crash.
 - **Choice: Qwen3.5-2B, now the default.** It answers slightly better than the 0.5B model, all three
-  models stay on the GPU, and every request stays under 1.5 s, also with rests between them.
+  models stay on the GPU, and every request in the comparison stays under 1.5 s, also with rests.
+  A later run was much slower while other programs held more GPU memory; see [Slow run](#slow-run).
 - Qwen3.5-4B and LFM3-1.7B answer best. The 4B model is too slow today, and LFM3 leaks
   `</think>` into its replies. Test the 4B model again when replies are streamed
   ([#15](https://github.com/nmquan1/VARsistant/issues/15)).
@@ -61,6 +62,13 @@ GPU before starting the app.
 
 All three are slower after a rest. A benchmark without rests makes the app look faster than
 it is in use.
+
+### Slow run
+
+One later run of Qwen3.5-2B without rests took 1688 / 2318 ms, and 11 of 20 requests took longer
+than 1.5 s ([`vram_qwen3.5_2b_slow_run.json`](../../bench/results/vram_qwen3.5_2b_slow_run.json)). Other programs held
+1741 MiB before it started, more than in any other run. The probable cause is that not everything
+fitted in GPU memory and Windows moved a part to the slower main memory. This was not checked.
 
 ## Answers
 
