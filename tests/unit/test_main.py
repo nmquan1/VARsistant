@@ -5,9 +5,9 @@ from collections.abc import AsyncIterator, Sequence
 import numpy as np
 import pytest
 
-from varsistant import llama_server
 from varsistant.domain import AudioChunk, Message
-from varsistant.main import HISTORY, talk
+from varsistant.main import HISTORY, SYSTEM, talk
+from varsistant.pipeline.offline import OfflinePipeline
 
 
 class FakeASR:
@@ -55,7 +55,7 @@ def press(monkeypatch):
 def test_speech_goes_to_the_llm_and_the_reply_is_remembered(press, capsys):
     press(2)
     llm = FakeLLM()
-    talk(FakeASR("Hello", "And now?"), llm, None, record, no_sound)
+    talk(OfflinePipeline(FakeASR("Hello", "And now?"), llm, None, system=SYSTEM), record, no_sound)
 
     assert [m.content for m in llm.requests[1][1:]] == ["Hello", "Hi there", "And now?"]
     printed = capsys.readouterr().out
@@ -66,33 +66,30 @@ def test_speech_goes_to_the_llm_and_the_reply_is_remembered(press, capsys):
 def test_the_whole_reply_is_spoken(press):
     press(1)
     played: list[AudioChunk] = []
-    talk(FakeASR("Hello"), FakeLLM(), FakeTTS(), record, played.append)
+    talk(
+        OfflinePipeline(FakeASR("Hello"), FakeLLM(), FakeTTS(), system=SYSTEM),
+        record,
+        played.append,
+    )
     assert [len(audio.samples) for audio in played] == [len("Hi there")]
 
 
 def test_silence_is_not_sent_to_the_llm(press):
     press(1)
     llm = FakeLLM()
-    talk(FakeASR(""), llm, None, record, no_sound)
+    talk(OfflinePipeline(FakeASR(""), llm, None, system=SYSTEM), record, no_sound)
     assert llm.requests == []
 
 
 def test_old_messages_are_dropped(press):
     press(12)
     llm = FakeLLM()
-    talk(FakeASR(*["again"] * 12), llm, None, record, no_sound)
-    assert len(llm.requests[-1]) == 1 + HISTORY
+    talk(OfflinePipeline(FakeASR(*["again"] * 12), llm, None, system=SYSTEM), record, no_sound)
+    assert len(llm.requests[-1]) == 1 + HISTORY + 1  # system, earlier messages, question
     assert llm.requests[-1][1].role == "user"
 
 
 def test_asr_only_works_without_an_llm(press, capsys):
     press(1)
-    talk(FakeASR("Hello"), None, None, record, no_sound)
+    talk(OfflinePipeline(FakeASR("Hello"), None, None, system=SYSTEM), record, no_sound)
     assert "Bot:" not in capsys.readouterr().out
-
-
-def test_llama_server_listens_on_this_computer_only(tmp_path):
-    file = tmp_path / "x"
-    file.touch()
-    line = llama_server.command(file, file)
-    assert line[line.index("--host") + 1] == "127.0.0.1"

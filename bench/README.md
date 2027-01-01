@@ -10,6 +10,7 @@ the exact command to run it here.
 | `llm_spike.py` | Time to first token and tokens/s on 20 prompts | `results/llm.json` | [#4](https://github.com/nmquan1/VARsistant/issues/4) |
 | `asr_spike.py` | Load time, real-time factor and peak GPU memory on 10 clips | `results/asr.json`, `results/asr_cpu.json` | [#5](https://github.com/nmquan1/VARsistant/issues/5) |
 | `tts_spike.py` | Load time, time to first audio, real-time factor and peak GPU memory on 10 sentences | `results/tts.json`, `results/tts_cpu.json` | [#6](https://github.com/nmquan1/VARsistant/issues/6) |
+| `tts_engines.py` | Kokoro with torch and with ONNX Runtime, on GPU and CPU | `results/tts_engines.json` | [#6](https://github.com/nmquan1/VARsistant/issues/6) |
 | `vram_spike.py` | Peak GPU memory and time per stage with all three models loaded, 20 requests in a row | `results/vram*.json` | [#9](https://github.com/nmquan1/VARsistant/issues/9) |
 | to be named | Both pipelines on 50 clips: p50/p95 per stage, time to first audio, peak GPU memory, WER | to be named | [#17](https://github.com/nmquan1/VARsistant/issues/17) |
 
@@ -55,6 +56,8 @@ Result files: [run 1](results/vram_qwen3.5_2b_gap.json),
   that are one sentence long, for which the first sentence is the complete reply.
 - Complete replies break the LLM and TTS limits (712 and 452 ms). Streaming per sentence ([#15](https://github.com/nmquan1/VARsistant/issues/15))
   helps the 6 of 20 replies with more than one sentence. For the others it changes nothing.
+- The budget needs enough free GPU memory. In [one run](results/vram_qwen3.5_2b_slow_run.json) other
+  programs held 1741 MiB, and 11 of 20 requests took longer than 1.5 s.
 - The questions last 1.8 to 2.9 s. Longer speech takes the ASR longer.
 - The GPU lowers its clock when it rests, so a benchmark without rests looks faster than real
   use: the total of Qwen3.5-2B is [605 / 1054 ms](results/vram_qwen3.5_2b.json) without them.
@@ -81,6 +84,25 @@ uv run python bench/tts_spike.py --device cpu --out bench/results/tts_cpu.json
 
 Add `--save-audio FOLDER` to listen to the sentences.
 
+`tts_engines.py` compares two engines for the same model. `kokoro-onnx` installs the CPU version
+of ONNX Runtime, which breaks the GPU version, so it needs its own environment without it:
+
+```bash
+uv venv --python 3.12 .venv-onnx
+echo "onnxruntime ; sys_platform == 'never'" > no-cpu-runtime.txt
+uv pip install --python .venv-onnx kokoro-onnx onnxruntime-gpu --overrides no-cpu-runtime.txt
+uv pip install --python .venv-onnx torch --index-url https://download.pytorch.org/whl/cu130
+```
+
+Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the
+[kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases) in
+`models/kokoro-onnx/`. Then alternate the engines, and repeat with `cpu`:
+
+```bash
+uv run python bench/tts_engines.py torch cuda
+.venv-onnx/Scripts/python bench/tts_engines.py onnx cuda    # Linux: .venv-onnx/bin/python
+```
+
 ## All three models together
 
 ```bash
@@ -92,6 +114,18 @@ uv run python bench/vram_spike.py --gap 5 --out bench/results/vram_qwen3.5_2b_ga
 `--gap 5` rests 5 s before each question. `vram.json` and `vram_gap.json` were measured with
 Qwen2.5-0.5B, the first default. For the other files, see the
 [report](../experiments/llm-choice/README.md).
+
+## Offline pipeline
+
+`vram_spike.py` runs `src/varsistant/pipeline/offline.py`, the same code as the app:
+
+```bash
+uv run python bench/vram_spike.py --gap 5 --out bench/results/offline.json
+```
+
+[`offline.json`](results/offline.json) is the baseline for the streaming pipeline.
+[`offline_before.json`](results/offline_before.json) is the same test just before the pipeline
+got its own module.
 
 ## Rules
 

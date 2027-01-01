@@ -1,8 +1,8 @@
 """Run ASR, LLM and TTS together: peak GPU memory, and the time of each stage.
 
-Kokoro first speaks 20 questions. Each question then goes through the whole chain, one at a
-time: speech to text, the complete reply, reply to speech. This is what the app does today,
-without the microphone and the speaker. A second, untimed pass samples GPU memory.
+Kokoro first speaks 20 questions. Each question then goes through the offline pipeline, one at
+a time: speech to text, the complete reply, reply to speech. The app uses the same pipeline,
+with a microphone and a speaker. A second, untimed pass samples GPU memory.
 
 With --gap the GPU rests before each question, as it does while a person thinks and talks.
 
@@ -16,6 +16,7 @@ import asyncio
 import json
 import platform
 import time
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -26,23 +27,11 @@ from varsistant import llama_server
 from varsistant.adapters.kokoro_tts import KokoroTTS
 from varsistant.adapters.llamacpp_llm import LlamaCppLLM
 from varsistant.adapters.parakeet_asr import ParakeetASR
-from varsistant.domain import AudioChunk, Message
+from varsistant.domain import AudioChunk
+from varsistant.pipeline.offline import OfflinePipeline
 
 ROOT = Path(__file__).resolve().parent.parent
 SERVER_FLAGS = ["--temp", "0", "--predict", "128"]
-
-
-async def reply_to(llm: LlamaCppLLM, text: str) -> tuple[str, float]:
-    """Return the complete reply and the time of its first piece."""
-    first = None
-    reply = ""
-    async for piece in llm.stream([Message("system", SYSTEM), Message("user", text)]):
-        if first is None:
-            first = time.perf_counter()
-        reply += piece
-    if first is None:
-        raise RuntimeError(f"empty reply to {text!r}")
-    return reply, first
 
 
 def main() -> None:
@@ -65,24 +54,18 @@ def main() -> None:
         llm = LlamaCppLLM(url, args.llm_model.stem)
         questions = [tts.synthesize(prompt) for prompt in PROMPTS]
 
+        pipeline = OfflinePipeline(asr, llm, tts, system=SYSTEM)
+
         def ask(question: AudioChunk) -> dict:
-            start = time.perf_counter()
-            heard = asr.transcribe(question)
-            asr_done = time.perf_counter()
-            reply, first_piece = runner.run(reply_to(llm, heard))
-            llm_done = time.perf_counter()
-            voice = tts.synthesize(reply)
-            end = time.perf_counter()
+            turn = runner.run(pipeline.run(question))
+            if turn.voice is None:
+                raise RuntimeError(f"no spoken reply to {turn.heard!r}")
             return {
-                "heard": heard,
-                "reply": reply,
+                "heard": turn.heard,
+                "reply": turn.reply,
                 "question_s": question.duration_s,
-                "reply_s": voice.duration_s,
-                "asr_ms": (asr_done - start) * 1000,
-                "llm_first_piece_ms": (first_piece - asr_done) * 1000,
-                "llm_ms": (llm_done - asr_done) * 1000,
-                "tts_ms": (end - llm_done) * 1000,
-                "total_ms": (end - start) * 1000,
+                "reply_s": turn.voice.duration_s,
+                **asdict(turn.timing),
             }
 
         ask(questions[0])  # warm-up, not recorded

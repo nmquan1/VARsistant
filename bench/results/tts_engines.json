@@ -1,0 +1,842 @@
+[
+  {
+    "date": "2027-01-01T03:00:37+00:00",
+    "engine": "onnx",
+    "device": "cuda",
+    "packages": {
+      "kokoro-onnx": "0.7.0",
+      "onnxruntime-gpu": "1.32.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 695,
+    "gpu_memory_added_at_peak_mib": 1309,
+    "time_ms": {
+      "p50": 336.2630000000024,
+      "p95": 749.4212700000047,
+      "min": 170.5175999999824,
+      "max": 778.5575999999992
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 170.5175999999824,
+        "audio_s": 1.232
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 190.8607000000302,
+        "audio_s": 1.5786666666666667
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 222.87180000000717,
+        "audio_s": 2.2186666666666666
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 243.0822999999691,
+        "audio_s": 2.1973333333333334
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 375.1479999999674,
+        "audio_s": 4.224
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 482.45190000000093,
+        "audio_s": 4.8853333333333335
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 308.54020000003857,
+        "audio_s": 3.008
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 363.9857999999663,
+        "audio_s": 3.776
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 713.8102000000117,
+        "audio_s": 7.061333333333334
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 778.5575999999992,
+        "audio_s": 7.509333333333333
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:00:57+00:00",
+    "engine": "torch",
+    "device": "cuda",
+    "packages": {
+      "kokoro": "0.9.4",
+      "torch": "2.14.1+cu130"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 695,
+    "gpu_memory_added_at_peak_mib": 1084,
+    "time_ms": {
+      "p50": 172.6329999999905,
+      "p95": 259.22850499999015,
+      "min": 137.18699999998307,
+      "max": 260.86970000000065
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 137.18699999998307,
+        "audio_s": 1.7
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 143.92589999999927,
+        "audio_s": 2.025
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 152.5491000000443,
+        "audio_s": 2.85
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 168.9673000000198,
+        "audio_s": 2.675
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 257.2225999999773,
+        "audio_s": 4.6
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 201.61300000000892,
+        "audio_s": 4.275
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 170.95699999998715,
+        "audio_s": 3.675
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 174.30899999999383,
+        "audio_s": 4.525
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 254.5185000000174,
+        "audio_s": 7.775
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 260.86970000000065,
+        "audio_s": 8.15
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:01:28+00:00",
+    "engine": "onnx",
+    "device": "cpu",
+    "packages": {
+      "kokoro-onnx": "0.7.0",
+      "onnxruntime-gpu": "1.32.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 824,
+    "gpu_memory_added_at_peak_mib": 62,
+    "time_ms": {
+      "p50": 1185.0290000000143,
+      "p95": 2455.0843849999865,
+      "min": 502.62349999997014,
+      "max": 2552.7688999999896
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 502.62349999997014,
+        "audio_s": 1.232
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 642.1555000000012,
+        "audio_s": 1.5786666666666667
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 866.4031000000136,
+        "audio_s": 2.2186666666666666
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 810.676199999989,
+        "audio_s": 2.1973333333333334
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 1463.5092999999983,
+        "audio_s": 4.224
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 1576.3862000000017,
+        "audio_s": 4.8853333333333335
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 1061.721700000021,
+        "audio_s": 3.008
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 1308.3363000000077,
+        "audio_s": 3.776
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 2335.6921999999827,
+        "audio_s": 7.061333333333334
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 2552.7688999999896,
+        "audio_s": 7.509333333333333
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:02:05+00:00",
+    "engine": "torch",
+    "device": "cpu",
+    "packages": {
+      "kokoro": "0.9.4",
+      "torch": "2.14.1+cu130"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 788,
+    "gpu_memory_added_at_peak_mib": 47,
+    "time_ms": {
+      "p50": 1405.3314000000228,
+      "p95": 2537.6793549999916,
+      "min": 583.1919000000312,
+      "max": 2654.7964000000093
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 583.1919000000312,
+        "audio_s": 1.7
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 655.0965000000133,
+        "audio_s": 2.025
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 881.6408999999794,
+        "audio_s": 2.85
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 825.5722999999762,
+        "audio_s": 2.675
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 1525.5161000000044,
+        "audio_s": 4.6
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 1563.1516999999917,
+        "audio_s": 4.275
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 1378.6151000000473,
+        "audio_s": 3.675
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 1432.0476999999983,
+        "audio_s": 4.525
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 2394.53629999997,
+        "audio_s": 7.775
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 2654.7964000000093,
+        "audio_s": 8.15
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:02:18+00:00",
+    "engine": "onnx",
+    "device": "cuda",
+    "packages": {
+      "kokoro-onnx": "0.7.0",
+      "onnxruntime-gpu": "1.32.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 824,
+    "gpu_memory_added_at_peak_mib": 1309,
+    "time_ms": {
+      "p50": 329.38544999998953,
+      "p95": 788.0299699999995,
+      "min": 168.91110000000253,
+      "max": 826.6442000000325
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 168.91110000000253,
+        "audio_s": 1.232
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 198.02040000001853,
+        "audio_s": 1.5786666666666667
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 228.12809999999217,
+        "audio_s": 2.2186666666666666
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 254.90139999999428,
+        "audio_s": 2.1973333333333334
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 384.06159999999545,
+        "audio_s": 4.224
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 478.0389000000014,
+        "audio_s": 4.906666666666666
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 296.3970000000131,
+        "audio_s": 3.008
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 362.37389999996594,
+        "audio_s": 3.776
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 740.8347999999592,
+        "audio_s": 7.061333333333334
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 826.6442000000325,
+        "audio_s": 7.509333333333333
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:02:35+00:00",
+    "engine": "torch",
+    "device": "cuda",
+    "packages": {
+      "kokoro": "0.9.4",
+      "torch": "2.14.1+cu130"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 824,
+    "gpu_memory_added_at_peak_mib": 940,
+    "time_ms": {
+      "p50": 167.89774999995188,
+      "p95": 265.607994999948,
+      "min": 147.60659999990366,
+      "max": 279.4008999999278
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 147.60659999990366,
+        "audio_s": 1.7
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 152.36880000009023,
+        "audio_s": 2.025
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 148.79559999997127,
+        "audio_s": 2.85
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 147.61620000001585,
+        "audio_s": 2.675
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 208.39139999998224,
+        "audio_s": 4.6
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 170.98299999997835,
+        "audio_s": 4.275
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 164.81249999992542,
+        "audio_s": 3.675
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 178.64989999998215,
+        "audio_s": 4.525
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 248.74999999997272,
+        "audio_s": 7.775
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 279.4008999999278,
+        "audio_s": 8.15
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:03:06+00:00",
+    "engine": "onnx",
+    "device": "cpu",
+    "packages": {
+      "kokoro-onnx": "0.7.0",
+      "onnxruntime-gpu": "1.32.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 751,
+    "gpu_memory_added_at_peak_mib": 140,
+    "time_ms": {
+      "p50": 1197.7171999999427,
+      "p95": 2382.524964999999,
+      "min": 519.2556999999169,
+      "max": 2525.9878000000526
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 519.2556999999169,
+        "audio_s": 1.232
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 610.1454999999305,
+        "audio_s": 1.5786666666666667
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 804.2509999999083,
+        "audio_s": 2.2186666666666666
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 805.2400000000262,
+        "audio_s": 2.1973333333333334
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 1414.558800000009,
+        "audio_s": 4.224
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 1646.459400000026,
+        "audio_s": 4.906666666666666
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 1092.3173999999563,
+        "audio_s": 3.008
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 1303.1169999999292,
+        "audio_s": 3.776
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 2207.1814999999333,
+        "audio_s": 7.061333333333334
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 2525.9878000000526,
+        "audio_s": 7.509333333333333
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:03:45+00:00",
+    "engine": "torch",
+    "device": "cpu",
+    "packages": {
+      "kokoro": "0.9.4",
+      "torch": "2.14.1+cu130"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 821,
+    "gpu_memory_added_at_peak_mib": 175,
+    "time_ms": {
+      "p50": 1285.8426500000064,
+      "p95": 2406.6265100000237,
+      "min": 689.4502000000102,
+      "max": 2407.809199999974
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 689.4502000000102,
+        "audio_s": 1.7
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 803.3146999999872,
+        "audio_s": 2.025
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 1000.984399999993,
+        "audio_s": 2.85
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 855.9517999999571,
+        "audio_s": 2.675
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 1547.3432000000003,
+        "audio_s": 4.6
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 1373.7376000000268,
+        "audio_s": 4.275
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 1197.947699999986,
+        "audio_s": 3.675
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 1438.2839999999533,
+        "audio_s": 4.525
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 2405.181000000084,
+        "audio_s": 7.775
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 2407.809199999974,
+        "audio_s": 8.15
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:04:00+00:00",
+    "engine": "onnx",
+    "device": "cuda",
+    "packages": {
+      "kokoro-onnx": "0.7.0",
+      "onnxruntime-gpu": "1.32.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 977,
+    "gpu_memory_added_at_peak_mib": 1281,
+    "time_ms": {
+      "p50": 407.2550999999862,
+      "p95": 902.1863250000195,
+      "min": 290.0372999999945,
+      "max": 930.1221000000623
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 290.64119999998184,
+        "audio_s": 1.232
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 290.0372999999945,
+        "audio_s": 1.5786666666666667
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 342.4887999999555,
+        "audio_s": 2.2186666666666666
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 383.50470000000314,
+        "audio_s": 2.1973333333333334
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 506.388099999981,
+        "audio_s": 4.224
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 585.6625999999778,
+        "audio_s": 4.906666666666666
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 376.8949000000248,
+        "audio_s": 3.008
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 431.0054999999693,
+        "audio_s": 3.776
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 868.042599999967,
+        "audio_s": 7.061333333333334
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 930.1221000000623,
+        "audio_s": 7.509333333333333
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:04:16+00:00",
+    "engine": "torch",
+    "device": "cuda",
+    "packages": {
+      "kokoro": "0.9.4",
+      "torch": "2.14.1+cu130"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 949,
+    "gpu_memory_added_at_peak_mib": 847,
+    "time_ms": {
+      "p50": 156.42745000002378,
+      "p95": 235.64885499996535,
+      "min": 110.21170000003622,
+      "max": 252.00999999992746
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 110.21170000003622,
+        "audio_s": 1.7
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 132.91630000003352,
+        "audio_s": 2.025
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 120.947200000046,
+        "audio_s": 2.85
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 118.02030000001196,
+        "audio_s": 2.675
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 182.65840000003664,
+        "audio_s": 4.6
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 161.9358000000375,
+        "audio_s": 4.275
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 163.21670000002086,
+        "audio_s": 3.675
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 150.91910000001008,
+        "audio_s": 4.525
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 215.65190000001166,
+        "audio_s": 7.775
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 252.00999999992746,
+        "audio_s": 8.15
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:04:47+00:00",
+    "engine": "onnx",
+    "device": "cpu",
+    "packages": {
+      "kokoro-onnx": "0.7.0",
+      "onnxruntime-gpu": "1.32.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 807,
+    "gpu_memory_added_at_peak_mib": 144,
+    "time_ms": {
+      "p50": 1236.6415500000585,
+      "p95": 2497.6178899999923,
+      "min": 504.5996000000059,
+      "max": 2619.0043999999943
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 504.5996000000059,
+        "audio_s": 1.232
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 627.452299999959,
+        "audio_s": 1.5786666666666667
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 846.1855000000469,
+        "audio_s": 2.2186666666666666
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 832.9952999999932,
+        "audio_s": 2.1973333333333334
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 1478.060400000004,
+        "audio_s": 4.224
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 1678.540699999985,
+        "audio_s": 4.906666666666666
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 1111.8377000000237,
+        "audio_s": 3.008
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 1361.4454000000933,
+        "audio_s": 3.776
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 2349.2565999999897,
+        "audio_s": 7.061333333333334
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 2619.0043999999943,
+        "audio_s": 7.509333333333333
+      }
+    ]
+  },
+  {
+    "date": "2027-01-01T03:05:51+00:00",
+    "engine": "torch",
+    "device": "cpu",
+    "packages": {
+      "kokoro": "0.9.4",
+      "torch": "2.14.1+cu130"
+    },
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_used_before_mib": 800,
+    "gpu_memory_added_at_peak_mib": 6,
+    "time_ms": {
+      "p50": 1395.8543000000532,
+      "p95": 2540.231580000068,
+      "min": 684.0859000000137,
+      "max": 2606.267100000082
+    },
+    "sentences": [
+      {
+        "text": "Yes, of course.",
+        "time_ms": 684.0859000000137,
+        "audio_s": 1.7
+      },
+      {
+        "text": "It is about seven minutes.",
+        "time_ms": 752.829199999951,
+        "audio_s": 2.025
+      },
+      {
+        "text": "The capital of Australia is Canberra.",
+        "time_ms": 1030.985200000032,
+        "audio_s": 2.85
+      },
+      {
+        "text": "Try a short walk before you go to bed.",
+        "time_ms": 942.3266000000012,
+        "audio_s": 2.675
+      },
+      {
+        "text": "A graphics card draws images and runs AI models very quickly.",
+        "time_ms": 1521.7301000000134,
+        "audio_s": 4.6
+      },
+      {
+        "text": "William Shakespeare wrote Romeo and Juliet in the 1590s.",
+        "time_ms": 1467.6853000000847,
+        "audio_s": 4.275
+      },
+      {
+        "text": "I read that book yesterday, and you can read it tomorrow.",
+        "time_ms": 1324.0233000000217,
+        "audio_s": 3.675
+      },
+      {
+        "text": "Dr. Nguyen lives in Hanoi, but she works in Leicester on Wednesdays.",
+        "time_ms": 1588.9461000000438,
+        "audio_s": 4.525
+      },
+      {
+        "text": "The sky looks blue because air scatters blue light much more than red light, so blue reaches your eyes from every direction.",
+        "time_ms": 2459.5215000000508,
+        "audio_s": 7.775
+      },
+      {
+        "text": "To remove a coffee stain, rinse the shirt with cold water, rub in a little soap, wait ten minutes, and then wash it as usual.",
+        "time_ms": 2606.267100000082,
+        "audio_s": 8.15
+      }
+    ]
+  }
+]

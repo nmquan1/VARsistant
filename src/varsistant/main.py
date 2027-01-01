@@ -7,7 +7,6 @@ Usage: uv run varsistant [--asr-only | --no-voice] [--asr-device cuda|cpu] [--tt
 
 import argparse
 import asyncio
-import time
 from collections.abc import Callable
 from contextlib import nullcontext
 from pathlib import Path
@@ -17,63 +16,61 @@ import numpy as np
 from varsistant import llama_server
 from varsistant.adapters.llamacpp_llm import LlamaCppLLM
 from varsistant.adapters.parakeet_asr import ParakeetASR
-from varsistant.domain import ASR, LLM, TTS, AudioChunk, Message
+from varsistant.domain import TTS, AudioChunk, Message, Timing
 from varsistant.microphone import record_until_enter
+from varsistant.pipeline.offline import OfflinePipeline
 from varsistant.speaker import play
 
 ASR_MODEL_DIR = llama_server.ROOT / "models" / "parakeet-v2"
 TTS_MODEL_DIR = llama_server.ROOT / "models" / "kokoro"
 SYSTEM = "You are a voice assistant. Answer in one or two short spoken sentences."
-HISTORY = 9  # messages sent with each question; odd, so the oldest one is mine and not the reply
-
-
-async def answer(llm: LLM, history: list[Message]) -> str:
-    """Print the reply while it is written, and return all of it."""
-    start = time.perf_counter()
-    first_ms = None
-    reply = ""
-    print("Bot: ", end="", flush=True)
-    async for piece in llm.stream([Message("system", SYSTEM), *history[-HISTORY:]]):
-        if first_ms is None:
-            first_ms = (time.perf_counter() - start) * 1000
-        print(piece, end="", flush=True)
-        reply += piece
-    print("" if first_ms is None else f"   [first word {first_ms:.0f} ms]")
-    return reply
+HISTORY = 8  # earlier messages sent with each question; even, so the oldest one is a question
 
 
 def talk(
-    asr: ASR,
-    llm: LLM | None,
-    tts: TTS | None,
+    pipeline: OfflinePipeline,
     record: Callable[[], AudioChunk],
     speak: Callable[[AudioChunk], None],
 ) -> None:
-    """Listen, write down, answer and speak, until the user types q."""
+    """Listen, answer and speak, until the user types q."""
     history: list[Message] = []
+
+    def show_heard(text: str) -> None:
+        if not text:
+            print("I heard no words. Is the right microphone selected?")
+            return
+        print(f"You: {text}")
+        if pipeline.llm is not None:
+            print("Bot: ", end="", flush=True)
+
+    def show_piece(piece: str) -> None:
+        print(piece, end="", flush=True)
+
     with asyncio.Runner() as runner:  # one event loop for all replies keeps the connection open
         while input("\nPress Enter to talk (q = quit) ").strip().lower() != "q":
-            audio = record()
-            start = released = time.perf_counter()
-            text = asr.transcribe(audio)
-            asr_ms = (time.perf_counter() - start) * 1000
-            if not text:
-                print("I heard no words. Is the right microphone selected?")
+            turn = runner.run(
+                pipeline.run(record(), history[-HISTORY:], on_heard=show_heard, on_piece=show_piece)
+            )
+            if not turn.heard:
                 continue
-            print(f"You: {text}   [ASR {asr_ms:.0f} ms, {audio.duration_s:.1f} s of sound]")
-            if llm is not None:
-                history.append(Message("user", text))
-                reply = runner.run(answer(llm, history))
-                history.append(Message("assistant", reply))
-                if tts is not None:
-                    start = time.perf_counter()
-                    voice = tts.synthesize(reply)
-                    done = time.perf_counter()
-                    print(
-                        f"     [voice {(done - start) * 1000:.0f} ms, "
-                        f"{(done - released) * 1000:.0f} ms from the end of the recording]"
-                    )
-                    speak(voice)
+            if pipeline.llm is not None:
+                print()
+                history += [Message("user", turn.heard), Message("assistant", turn.reply)]
+            print(f"     [{describe(turn.timing)}]")
+            if turn.voice is not None:
+                speak(turn.voice)
+
+
+def describe(timing: Timing) -> str:
+    """For example: ASR 150 ms, first word 110 ms, full reply 350 ms, voice 220 ms, ..."""
+    stages = {
+        "ASR": timing.asr_ms,
+        "first word": timing.llm_first_piece_ms,
+        "full reply": timing.llm_ms,
+        "voice": timing.tts_ms,
+        "total": timing.total_ms,
+    }
+    return ", ".join(f"{name} {ms:.0f} ms" for name, ms in stages.items() if ms is not None)
 
 
 def load_tts(device: str) -> TTS:
@@ -109,7 +106,7 @@ def main() -> None:
             asr.transcribe(AudioChunk(np.zeros(32_000, dtype=np.float32), 16_000))  # warm up
             tts = load_tts(args.tts_device) if voice else None
             llm = LlamaCppLLM(url, "local") if url else None
-            talk(asr, llm, tts, record_until_enter, play)
+            talk(OfflinePipeline(asr, llm, tts, system=SYSTEM), record_until_enter, play)
     except FileNotFoundError as error:
         parser.error(str(error))
     except KeyboardInterrupt:

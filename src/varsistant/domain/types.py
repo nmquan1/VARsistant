@@ -27,3 +27,24 @@ class AudioChunk:
     @property
     def duration_s(self) -> float:
         return len(self.samples) / self.sample_rate
+
+
+@dataclass(frozen=True, slots=True)
+class Timing:
+    """How long each stage of one turn took. None means that the stage did not run."""
+
+    asr_ms: float
+    llm_first_piece_ms: float | None
+    llm_ms: float | None
+    tts_ms: float | None
+    total_ms: float
+
+
+@dataclass(frozen=True, slots=True)
+class Turn:
+    """One question and its reply."""
+
+    heard: str
+    reply: str
+    voice: AudioChunk | None
+    timing: Timing

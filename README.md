@@ -64,6 +64,8 @@ The paths of the server and the LLM are at the top of `src/varsistant/llama_serv
 | Frontend | Plain HTML first, React + Vite + TypeScript later | Browser is needed for the mic and the waterfall |
 | Observability | Per-request timing JSON | OpenTelemetry / Jaeger deferred until after the MVP |
 
+The alternatives and the reasons are in [TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md).
+
 ## Latency budget
 
 Target: **time to first audio < 1.5 s**, measured from button release to the first
