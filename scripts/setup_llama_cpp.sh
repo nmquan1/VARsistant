@@ -10,12 +10,13 @@
 set -euo pipefail
 
 LLAMA_DIR="${LLAMA_DIR:-$HOME/opt/llama.cpp}"
+LLAMA_TAG="${LLAMA_TAG:-b13368}"  # the version behind all results so far
 
 command -v nvcc >/dev/null || { echo "nvcc not found: install the CUDA toolkit first"; exit 1; }
 command -v cmake >/dev/null || { echo "cmake not found: sudo apt install cmake build-essential"; exit 1; }
 
 if [ ! -d "$LLAMA_DIR" ]; then
-  git clone --depth 1 https://github.com/ggml-org/llama.cpp "$LLAMA_DIR"
+  git clone --depth 1 --branch "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp "$LLAMA_DIR"
 fi
 
 cmake -S "$LLAMA_DIR" -B "$LLAMA_DIR/build" -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
