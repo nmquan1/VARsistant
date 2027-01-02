@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" font-family="Segoe UI, Inter, sans-serif"><rect width="1200" height="860" fill="#1d2126"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca8b1"/></marker></defs>
+<text x="60" y="86" fill="#d4dbe0" font-size="21" font-weight="600">1   Once, when the app starts</text>
+<text x="60" y="336" fill="#d4dbe0" font-size="21" font-weight="600">2   For every question</text>
+<text x="60" y="711" fill="#d4dbe0" font-size="21" font-weight="600">Other ways to run the same model</text>
+<rect x="60" y="120" width="250" height="110" rx="8" fill="#262c33" stroke="#7c88b5" stroke-width="1.5"/>
+<text x="185.0" y="157.0" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">Parakeet file (.onnx)</text>
+<text x="185.0" y="181.0" text-anchor="middle" fill="#9ca8b1" font-size="15">the trained model</text>
+<text x="185.0" y="202.0" text-anchor="middle" fill="#9ca8b1" font-size="15">1.43 GB on the disk</text>
+<rect x="440" y="120" width="270" height="110" rx="8" fill="#24343a" stroke="#5ba3b0" stroke-width="1.5"/>
+<text x="575.0" y="157.0" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">ONNX Runtime</text>
+<text x="575.0" y="181.0" text-anchor="middle" fill="#9ca8b1" font-size="15">program that reads the file</text>
+<text x="575.0" y="202.0" text-anchor="middle" fill="#9ca8b1" font-size="15">and does the calculations</text>
+<rect x="840" y="120" width="300" height="110" rx="8" fill="#2f4a50" stroke="#5cc8dc" stroke-width="1.5"/>
+<text x="990.0" y="157.0" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">GPU memory (VRAM)</text>
+<text x="990.0" y="181.0" text-anchor="middle" fill="#9ca8b1" font-size="15">the model stays here</text>
+<text x="990.0" y="202.0" text-anchor="middle" fill="#9ca8b1" font-size="15">until the app closes</text>
+<rect x="60" y="370" width="210" height="130" rx="8" fill="#262c33" stroke="#7c88b5" stroke-width="1.5"/>
+<text x="165.0" y="417.0" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">My voice, 3 s</text>
+<text x="165.0" y="441.0" text-anchor="middle" fill="#9ca8b1" font-size="15">48,000 numbers</text>
+<text x="165.0" y="462.0" text-anchor="middle" fill="#9ca8b1" font-size="15">0.012, -0.034, ...</text>
+<rect x="330" y="370" width="210" height="130" rx="8" fill="#24343a" stroke="#5ba3b0" stroke-width="1.5"/>
+<text x="435.0" y="417.0" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">onnx-asr, before</text>
+<text x="435.0" y="441.0" text-anchor="middle" fill="#9ca8b1" font-size="15">turns sound into a table</text>
+<text x="435.0" y="462.0" text-anchor="middle" fill="#9ca8b1" font-size="15">128 pitches x 300 moments</text>
+<rect x="600" y="370" width="240" height="130" rx="8" fill="#2f4a50" stroke="#5cc8dc" stroke-width="1.5"/>
+<text x="720.0" y="406.5" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">GPU calculates</text>
+<text x="720.0" y="430.5" text-anchor="middle" fill="#9ca8b1" font-size="15">table x model numbers</text>
+<text x="720.0" y="451.5" text-anchor="middle" fill="#9ca8b1" font-size="15">thousands of small cores</text>
+<text x="720.0" y="472.5" text-anchor="middle" fill="#9ca8b1" font-size="15">work at the same time</text>
+<rect x="900" y="370" width="240" height="130" rx="8" fill="#24343a" stroke="#5ba3b0" stroke-width="1.5"/>
+<text x="1020.0" y="417.0" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">onnx-asr, after</text>
+<text x="1020.0" y="441.0" text-anchor="middle" fill="#9ca8b1" font-size="15">turns token numbers</text>
+<text x="1020.0" y="462.0" text-anchor="middle" fill="#9ca8b1" font-size="15">into letters</text>
+<rect x="840" y="560" width="300" height="80" rx="8" fill="#262c33" stroke="#7c88b5" stroke-width="1.5"/>
+<text x="990.0" y="592.5" text-anchor="middle" fill="#d4dbe0" font-size="18" font-weight="600">Text for the LLM</text>
+<text x="990.0" y="616.5" text-anchor="middle" fill="#9ca8b1" font-size="15">What is the capital of Australia?</text>
+<rect x="60" y="730" width="510" height="96" rx="8" fill="#1f2429" stroke="#4a545f" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="315.0" y="760.0" text-anchor="middle" fill="#9ca8b1" font-size="18" font-weight="600">Backup: CPU instead of GPU</text>
+<text x="315.0" y="784.0" text-anchor="middle" fill="#9ca8b1" font-size="15">same file, same text. The model is in RAM,</text>
+<text x="315.0" y="805.0" text-anchor="middle" fill="#9ca8b1" font-size="15">and only 6 strong cores work on it</text>
+<rect x="630" y="730" width="510" height="96" rx="8" fill="#1f2429" stroke="#4a545f" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="885.0" y="760.0" text-anchor="middle" fill="#9ca8b1" font-size="18" font-weight="600">Not used: NeMo + PyTorch</text>
+<text x="885.0" y="784.0" text-anchor="middle" fill="#9ca8b1" font-size="15">other program for the same model (.nemo file).</text>
+<text x="885.0" y="805.0" text-anchor="middle" fill="#9ca8b1" font-size="15">Officially for Linux, about 140 packages</text>
+<line x1="310" y1="175.0" x2="438" y2="175.0" stroke="#9ca8b1" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="375.0" y="166.0" text-anchor="middle" fill="#9ca8b1" font-size="15">read</text>
+<line x1="710" y1="175.0" x2="838" y2="175.0" stroke="#9ca8b1" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="775.0" y="166.0" text-anchor="middle" fill="#9ca8b1" font-size="15">copy</text>
+<line x1="270" y1="435.0" x2="328" y2="435.0" stroke="#9ca8b1" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="540" y1="435.0" x2="598" y2="435.0" stroke="#9ca8b1" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="840" y1="435.0" x2="898" y2="435.0" stroke="#9ca8b1" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="1020" y1="500" x2="1020" y2="558" stroke="#9ca8b1" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M990 230V290H720V368" fill="none" stroke="#5cc8dc" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/><text x="855" y="281" text-anchor="middle" fill="#9ca8b1" font-size="15">model numbers, already in memory</text></svg>

@@ -29,6 +29,7 @@ npm-debug.log*
 *.safetensors
 models/
 *.wav
+!docs/course/canberra.wav
 *.mp3
 *.flac
 recordings/

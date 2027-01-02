@@ -1,0 +1,18 @@
+<!DOCTYPE html><body><pre id="r">running</pre><script>
+const W=+new URLSearchParams(location.search).get('w')||1200,o=[],log=x=>o.push(x),sl=t=>new Promise(r=>setTimeout(r,t));
+const f=document.createElement('iframe');f.style.cssText=`width:${W}px;height:900px`;f.src='../index.html';document.body.append(f);
+f.onload=async()=>{const w=f.contentWindow,d=w.document;w.addEventListener('error',e=>log('ERR '+w.location.hash+' '+e.message+' '+e.filename+':'+e.lineno));await sl(300);
+const ids=w.eval('P.map(p=>p.id)');log('pages '+ids.length+' '+ids);const used=new Set;let words={};
+for(const id of ids){w.location.hash=id;await sl(120);const de=d.documentElement;const chk=s=>{if(de.scrollWidth>W||d.body.scrollWidth>W)log(`WIDE ${id} ${s} ${de.scrollWidth}`);if(/NaN|undefined|Infinity/.test(d.querySelector('main').textContent))log(`BAD ${id} ${s} `+d.querySelector('main').textContent.match(/.{30}(NaN|undefined|Infinity).{20}/)?.[0])};chk('load');
+ const terms=d.querySelectorAll('main .term');terms.forEach(t=>used.add(t.dataset.g));log(`${id}: terms ${terms.length}, height ${de.scrollHeight}`);
+ for(const r of d.querySelectorAll('input[type=range]'))for(const v of [r.min,r.max]){const k=r.value;r.value=v;r.dispatchEvent(new w.Event('input'));chk(r.id+'='+v);r.value=k;r.dispatchEvent(new w.Event('input'))}
+ for(let i=0;i<d.querySelectorAll('main .b').length;i++){const b=d.querySelectorAll('main .b')[i];if(b&&b.id!='pl'){b.click();chk('button '+b.textContent)}}
+ d.querySelectorAll('details').forEach(x=>x.open=true);chk('details');
+ const t=d.querySelector('main .term');if(t){t.click();if(d.getElementById('pop').hidden)log('NOPOP '+id)}
+ if(id!='glossary')for(const m of d.querySelector('main').textContent.matchAll(/\b([A-Z][A-Za-z]*[A-Z][A-Za-z0-9]*|[A-Z]{2,}[0-9]*)\b/g))(words[m[1]]??=new Set).add(id)}
+w.location.hash='gpu';await sl(200);w.scrollTo(0,99999);w.dispatchEvent(new w.Event('scroll'));await sl(200);log('read after scroll '+w.eval('[...done]'));d.getElementById('where').click();log('dialog '+d.getElementById('road').open+' stations '+d.querySelectorAll('#rm .st').length+' wide '+(d.getElementById('road').scrollWidth>d.getElementById('road').clientWidth));d.querySelector('#rm .st').click();await sl(200);log('went to '+w.location.hash+' open '+d.getElementById('road').open);w.location.hash='home';await sl(200);log('go: '+d.getElementById('go').textContent+' | '+d.getElementById('cnt').textContent.slice(0,20));
+const gt=w.eval('G.flatMap(g=>[g[0],...(g[2]||[])])').join(' ').toLowerCase()+w.eval('G.map(g=>g[1])').join(' ').toLowerCase();
+log('not in glossary: '+Object.entries(words).filter(([k])=>!gt.includes(k.toLowerCase())).map(([k,v])=>k+'('+[...v]+')').join(', '));
+log('glossary rows never linked: '+w.eval('G.map((g,i)=>[i,g[0]])').filter(([i])=>!used.has(''+i)).map(x=>x[1]).join(', '));
+document.getElementById('r').textContent=o.join('\n');document.title='done'};
+</script>

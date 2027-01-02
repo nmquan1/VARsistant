@@ -44,6 +44,7 @@ explicit = true
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+extend-exclude = ["docs/course/tools"]  # one-off scripts, kept as they were run
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

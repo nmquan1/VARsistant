@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside VARsistant</title>
+<meta name="claude:search" content="An interactive course that explains how the VARsistant voice assistant works, from the maths up: tensors, training, tokens, attention, transformer layers, sampling, KV cache, GPU memory, quantization, sound, speech recognition, speech synthesis, async Python, benchmarking and streaming. Follow a roadmap of 15 topics that remembers what you have read, move sliders, step through real model values and tap any technical word for its definition. Black and orange diagrams on light grey.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Topics"><a href="#home">Home</a><div id="track"></div><button id="where" aria-haspopup="dialog"></button><span class="sp"></span><a href="#glossary" class="w">Every word</a><a id="prev" href="#home" aria-label="Previous topic">←</a><a id="next" href="#tensors" aria-label="Next topic">→</a></nav>
+<dialog id="road" aria-label="Roadmap"><div class="rh"><h2>Roadmap</h2><button class="b" id="rx">Close</button></div><div id="rm"></div></dialog>
+<main id="main"><header><h1>How a voice assistant works, down to the maths</h1></header></main>
+<div id="pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="data.js"></script><script src="core.js"></script><script src="glossary.js"></script><script src="pages-llm.js"></script><script src="pages-speed.js"></script><script src="pages-voice.js"></script><script src="main.js"></script>
+</body></html>
